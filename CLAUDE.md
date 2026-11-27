@@ -177,7 +177,7 @@ Tomorrow's prices appear once published (usually early afternoon), so the chart 
   `baseline.json` — which would then have to be added to the deploy allowlist.
 
 ## Icons
-Service logos (Spotify/Suno/Instagram links, plus the YouTube heading logo in `index.html`) are sourced from
+Service logos (Spotify/Suno links, plus the YouTube heading logo in `index.html`) are sourced from
 the Simple Icons project (`cdn.jsdelivr.net/npm/simple-icons/icons/<name>.svg`) for
 accurate paths — don't hand-draw new ones if adding more services. The W Social link's "W" is hand-drawn (Simple Icons has
 no W Social logo) after the shape of wsocial.eu's own icon. Per Etch they're drawn in
