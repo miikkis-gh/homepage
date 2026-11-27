@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://api.spot-hinta.fi; frame-src https://open.spotify.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://api.spot-hinta.fi; frame-src https://open.spotify.com https://embed.music.apple.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>miikkis.fi</title>
     <meta name="theme-color" content="#f4ede0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1b1916" media="(prefers-color-scheme: dark)">
@@ -220,11 +220,30 @@
 
         <aside class="col col-lists" aria-label="Playlists and YouTube channels">
             <h2 class="bloom-title col-title" lang="fi">Soittolistat</h2>
-            <div class="embed">
-                <iframe src="https://open.spotify.com/embed/playlist/4zuUxgPAw8MRIxP8i2FtzY?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="2026 syksy playlist"></iframe>
+            <!-- Shown by the script (without JS only the Spotify set is there) -->
+            <fieldset class="bloom-choice playlist-choice" id="playlist-choice" hidden>
+                <legend class="visually-hidden" lang="fi">Musiikkipalvelu</legend>
+                <div class="bloom-choice__track">
+                    <label class="bloom-choice__option bloom-control"><input type="radio" name="playlist-service" value="spotify" checked><svg class="bloom-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Spotify</span></label>
+                    <label class="bloom-choice__option bloom-control"><input type="radio" name="playlist-service" value="apple"><svg class="bloom-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Apple Music</span></label>
+                </div>
+            </fieldset>
+            <div class="playlist-set" data-service="spotify">
+                <div class="embed">
+                    <iframe src="https://open.spotify.com/embed/playlist/4zuUxgPAw8MRIxP8i2FtzY?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="2026 syksy playlist"></iframe>
+                </div>
+                <div class="embed">
+                    <iframe src="https://open.spotify.com/embed/playlist/1HjNFpzIThXdkJYylLhSTI?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="2026 kesä playlist"></iframe>
+                </div>
             </div>
-            <div class="embed">
-                <iframe src="https://open.spotify.com/embed/playlist/1HjNFpzIThXdkJYylLhSTI?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="2026 kesä playlist"></iframe>
+            <!-- Apple Music embeds get their src (data-src) only when first shown -->
+            <div class="playlist-set" data-service="apple" hidden>
+                <div class="embed">
+                    <iframe data-src="https://embed.music.apple.com/fi/playlist/2026-syksy/pl.u-6mo411Li4PABgK?theme=auto" width="100%" height="450" frameborder="0" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" loading="lazy" title="2026 syksy playlist"></iframe>
+                </div>
+                <div class="embed">
+                    <iframe data-src="https://embed.music.apple.com/fi/playlist/2026-kes%C3%A4/pl.u-BNA6vbeTYzv18R?theme=auto" width="100%" height="450" frameborder="0" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" loading="lazy" title="2026 kesä playlist"></iframe>
+                </div>
             </div>
 
             <h2 class="bloom-title col-title col-title--next" lang="fi">Videot</h2>
@@ -839,6 +858,55 @@
                 feed.appendChild(feedMessage('Päivityksiä ei saatu ladattua.'));
             });
 
+        // A viewer's choices (price view, company, playlist service) persist in
+        // localStorage; blocked storage just means they don't.
+        function loadPref(key, fallback) {
+            try {
+                return localStorage.getItem(key) || fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function savePref(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (err) {
+                // storage blocked: the choice just won't persist
+            }
+        }
+
+        // Playlists: a Spotify | Apple Music choice above the embeds; only the
+        // chosen service's set is shown. Apple Music iframes carry data-src and
+        // get their src when first shown, so nothing loads from Apple unless picked.
+        (() => {
+            const choice = document.getElementById('playlist-choice');
+            const sets = document.querySelectorAll('.playlist-set');
+
+            function showPlaylists(service) {
+                sets.forEach((set) => {
+                    const on = set.dataset.service === service;
+                    set.hidden = !on;
+                    if (!on) return;
+                    set.querySelectorAll('iframe[data-src]').forEach((frame) => {
+                        frame.src = frame.dataset.src;
+                        frame.removeAttribute('data-src');
+                    });
+                });
+            }
+
+            const service = loadPref('playlistService', 'spotify') === 'apple' ? 'apple' : 'spotify';
+            choice.querySelectorAll('input[name="playlist-service"]').forEach((radio) => {
+                radio.checked = radio.value === service;
+                radio.addEventListener('change', () => {
+                    savePref('playlistService', radio.value);
+                    showPlaylists(radio.value);
+                });
+            });
+            showPlaylists(service);
+            choice.hidden = false;
+        })();
+
         // Electricity spot price card: today + tomorrow (when published) from
         // spot-hinta.fi, 15-minute slots, c/kWh incl. VAT. Fetched once per
         // load; the "now" marker is re-evaluated from the cached data.
@@ -883,22 +951,6 @@
                   source: 'https://www.turkuenergia.fi/en/electricity-networks/electricity-distribution-products-prices-and-contract-terms/network-service-charges' },
             ],
         };
-
-        function loadPricePref(key, fallback) {
-            try {
-                return localStorage.getItem(key) || fallback;
-            } catch (err) {
-                return fallback;
-            }
-        }
-
-        function savePricePref(key, value) {
-            try {
-                localStorage.setItem(key, value);
-            } catch (err) {
-                // storage blocked: the choice just won't persist
-            }
-        }
 
         function currentCompany() {
             return GRID_FEES.companies.find((c) => c.id === priceState.companyId) || GRID_FEES.companies[0];
@@ -1228,9 +1280,9 @@
                 if (points.length > 1) priceState.slotMs = points[1].t - points[0].t;
 
                 // Restore the viewer's last choices (default: Spot, first company)
-                const savedMode = loadPricePref('priceMode', 'spot');
+                const savedMode = loadPref('priceMode', 'spot');
                 priceState.mode = savedMode === 'allin' ? 'allin' : 'spot';
-                const savedCompany = loadPricePref('priceCompany', priceState.companyId);
+                const savedCompany = loadPref('priceCompany', priceState.companyId);
                 if (GRID_FEES.companies.some((c) => c.id === savedCompany)) priceState.companyId = savedCompany;
 
                 const select = document.getElementById('price-company');
@@ -1252,13 +1304,13 @@
                     radio.checked = radio.value === priceState.mode;
                     radio.addEventListener('change', () => {
                         priceState.mode = radio.value;
-                        savePricePref('priceMode', radio.value);
+                        savePref('priceMode', radio.value);
                         renderPriceCard();
                     });
                 });
                 select.addEventListener('change', () => {
                     priceState.companyId = select.value;
-                    savePricePref('priceCompany', select.value);
+                    savePref('priceCompany', select.value);
                     renderPriceCard();
                 });
 

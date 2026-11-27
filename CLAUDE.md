@@ -31,7 +31,8 @@ Rules that matter when adding things:
   Bloom token), as `--youtube-red-text` (a darker / lighter red per theme so the small text holds
   4.5:1). Its heading has no logo (removed 2026-11-27 at the owner's request).
 - The Spotify embeds no longer pass `theme=0` (the black player), so each takes its cover art's
-  colour, like a printed picture on its own sheet.
+  colour, like a printed picture on its own sheet. The Apple Music embeds pass `?theme=auto`, so
+  they follow the visitor's light/dark setting (without it they're always white).
 - **No visible page title** (owner's choice, 2026-11-27): the poster opens with the clock. The
   `<h1>miikkis.fi</h1>` stays in the poster as `.visually-hidden`, so screen readers still get a
   page heading. Bloom's Headline component (`bloom-headline-*`) is unused.
@@ -231,6 +232,19 @@ a separate repo, `miikkis-gh/notes` (MkDocs Material, deployed by its own Pages 
 Nothing from it lives in this repo. Its icon is the handbook's own logo
 (MkDocs Material's default `material/library`), so the two match.
 
+## Playlists
+"Soittolistat" (top of `.col-lists`): a Spotify / Apple Music switch (a Bloom Choice on native
+radios, `name="playlist-service"`, like the price card's) above two `.playlist-set`s, one per service
+(`data-service="spotify|apple"`); only the chosen set is shown. Default Spotify; the choice persists in
+`localStorage` (`playlistService`, via the shared `loadPref`/`savePref`). The switch carries
+`hidden` in the HTML and the script reveals it, so without JS only the Spotify set shows.
+- Spotify embeds are 152px tall; Apple Music's are 450px (the height Apple's embed generator gives),
+  so the column gets taller when Apple Music is picked.
+- Apple Music iframes carry `data-src` instead of `src`; the script copies it over the first time
+  that set is shown, so nothing loads from Apple unless a visitor picks it.
+- To add a playlist, add an `.embed` to **both** sets (same order). CSP `frame-src` allows
+  `open.spotify.com` and `embed.music.apple.com`.
+
 ## YouTube channels
 Below Playlists, headed "Videot" ("Videos"; was "Katson" with a YouTube logo until 2026-11-27):
 a hardcoded list of links on one blue-tint sheet
@@ -254,7 +268,7 @@ Pages' CDN. After pushing, changes can take a few minutes to appear — hard-ref
 - HTTPS enforced, custom domain verified with GitHub (prevents dangling-CNAME takeover
   if the repo were ever deleted), DNS uses correct apex A-records to GitHub's Pages IPs.
 - `index.html` has a CSP meta tag (`default-src 'self'`, `font-src 'self'` since fonts are
-  self-hosted, with explicit allowances for the Sheets CSV fetches, `api.spot-hinta.fi` (price card), the Spotify embed, and https/data images).
+  self-hosted, with explicit allowances for the Sheets CSV fetches, `api.spot-hinta.fi` (price card), the Spotify and Apple Music embeds, and https/data images).
   Note the CSV fetch 307-redirects to a `*.googleusercontent.com` host, so `connect-src`
   must allow that origin too, not just `docs.google.com` — a stricter policy will
   silently break the Updates feed and location line.

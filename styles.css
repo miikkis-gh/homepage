@@ -918,6 +918,22 @@ html.lightbox-open {
 }
 
 /* ── Playlists + YouTube channels ─────────────────────── */
+/* Spotify | Apple Music: a Choice at its own width; only the chosen set shows */
+.playlist-choice {
+  align-self: flex-start;
+}
+
+.playlist-set {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
+}
+
+.bloom-choice[hidden],
+.playlist-set[hidden] {
+  display: none;
+}
+
 .embed {
   overflow: hidden;
   border-radius: var(--bloom-radius-md);
