@@ -1,42 +1,62 @@
 # miikkis Homepage
 
-A personal link hub for miikkis with a minimal black-and-white design.
+The personal homepage at [miikkis.fi](https://miikkis.fi): a clock, a few links, live
+electricity prices, playlists and favourite YouTube channels. It's a static site, just
+`index.html` and `styles.css` with no build step and no dependencies, deployed with
+GitHub Pages.
 
-## Appearance
+## Look
 
-### Background
-- **Soft radial spotlight glow** that drifts gently with mouse-parallax
-- **Noise texture overlay** for added depth and visual interest
+The site uses the owner's **Yulebloom** design system ("Bloom at Christmas"), which looks
+like a risograph print. Inks are overprinted, slightly out of register and speckled. Paper
+is warm, corners are round, everything is in sentence case, and depth comes from a slipped
+spruce plate instead of shadows. Type is **Fraunces** for large text and **Figtree** for
+everything else, both self-hosted.
 
-### Profile Section
-- Live **Helsinki clock**, ticking every second
-- **Location line** showing the last place miikkis arrived at and when (`📍 place · D.M.`), updated automatically via an iPhone Shortcuts → Apps Script pipeline, with a small (i) icon — click or hover for an explanation. Hidden if the last update is over 7 days old
-- Smooth fade-in entrance animation
+There are two themes, chosen from the visitor's system setting with no toggle:
 
-### Three-Column Layout
-On wider screens the columns run horizontally in the order Links, Updates, Playlists (with YouTube channels below); on mobile they stack in that order.
+- **Light:** ink on warm paper.
+- **Dark:** black stock, like a December night, with the inks glowing on it and snow in
+  warm white.
 
-**Updates** — a self-hosted micro-feed of short posts, sourced live from a published Google Sheet (columns: `date`, `text`, `image`). Rendered as tweet-style cards, newest first, capped at 8, with a "Loading…" placeholder until the sheet responds. To post, add a row to the sheet — no code changes needed. Dates accept `YYYY-MM-DD` or `D.M.YYYY`. A leading `>` in the text renders the post as a styled blockquote, and literal newlines in the cell render as line breaks. `image` can carry an optional photo, or a YouTube link that renders as a clickable video thumbnail, shown below the post text (a post can also be media only). Clicking a photo opens it enlarged in a lightbox; video thumbnails link straight to YouTube.
+## What's on the page
 
-**Links** — flat, bordered link cards:
-- Spotify
-- Suno
+**Poster.** The top of the page is a poster on a spruce tint, with a snowy pink-and-gold
+poinsettia print bleeding off its edge. It shows:
 
-Each card features the service's official logo in its original brand color, a sliding arrow reveal on hover, and staggered entrance animations.
+- a tilted gift-tag sticker with the ISO week number and that week's dates
+  ("Viikko 48 · 23.–29.11.");
+- a live Helsinki clock and date, which ticks every second and always shows Helsinki time;
+- pill link buttons: **Spotify** (the one pink, printed button) and **W Social**.
 
-**Electricity** — below the links, a card with the current Finnish spot price (c/kWh incl. VAT) and a chart of today and tomorrow in 15-minute steps, from spot-hinta.fi. Hover, touch or use the arrow keys to read any slot; a table view lists all of them. The card is in Finnish. A Pörssi / Kokonaishinta (spot / all-in) switch adds the chosen network company's transfer price and electricity tax (pick from eight companies; basic fee shown as a note).
+There's no visible page title; the poster opens with the clock.
 
-**Playlists** — embedded Spotify players (newest playlist first), so visitors can preview and play tracks without leaving the page.
+**Columns.** Below the poster are columns of sheets on paper, with no borders or cards; a
+change of colour marks where one ends. On phones they stack into one column.
 
-**YouTube** — below the playlists, a compact list of YouTube channels miikkis watches, each linking to the channel.
+- **Pörssisähkö:** Finnish spot electricity prices for today, and for tomorrow once
+  they're published, in 15-minute steps from spot-hinta.fi. It shows the current price and a
+  chart. Hover, touch or use the
+  arrow keys to read any slot, or open a table of all of them. A Pörssi / Kokonaishinta
+  switch adds a chosen network company's transfer price and electricity tax. This card is in
+  Finnish. Beneath it is a printed stand of spruce trees.
+- **Soittolistat:** embedded playlists, with a Spotify / Apple Music switch. Apple Music's
+  players load only if a visitor picks that service.
+- **Videot:** YouTube channels, grouped by topic, each linking to the channel.
 
-### Footer
-Copyright text, hidden until hovered.
+A small footer closes the page.
 
-## Features
+### Currently disabled
 
-- **Minimal flat design** with subtle borders, no heavy blur or glow effects
-- **Smooth animations** including entrance transitions and interactive hover effects
-- **Responsive layout** adapting seamlessly to mobile, tablet, and desktop screens
-- **Accessibility support** with keyboard focus states, reduced motion preferences (disables mouse-parallax too), and high contrast mode
-- **Inter typography** for a clean, modern look
+These are still in the code but hidden with the `hidden` attribute:
+
+- **Päivitykset (Updates):** a short-post feed read from a published Google Sheet, with
+  photos and YouTube thumbnails.
+- **Location:** a readout in the poster showing where the owner last arrived and when.
+- The **Suno** and **Notes** link buttons.
+
+## Maintenance
+
+For how things work and how to change them, see [`CLAUDE.md`](CLAUDE.md). It covers the
+design system rules, local testing, the data sources, the fee list, and the deploy file
+allowlist.
