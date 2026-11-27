@@ -111,12 +111,16 @@ is unofficial/undocumented — if a card image ever breaks, just re-copy the lin
 **Location currently disabled** (2026-10-28): the `.hero-location` figure carries `hidden`, which hides
 it and skips the CSV fetch. Remove `hidden` to bring it back — nothing else needs changing.
 
-The poster (`.bloom-poster`, top of the page) shows three live readouts (`.bloom-figure`s
-in `.hero-readouts`) above the link buttons:
+The poster (`.bloom-poster`, top of the page) shows three live readouts: the week sticker at its
+top, then the clock and location (`.bloom-figure`s in `.hero-readouts`) above the link buttons:
 - **Clock** (`#clock-time` + `#clock-date`): ticks every second via `Intl.DateTimeFormat` with
   `timeZone: 'Europe/Helsinki'` — always Helsinki time regardless of visitor's
-  own timezone.
-- **Week** (`.hero-week`: `#week-number` + `#week-range`, labelled "Viikko"): the ISO 8601 week
+  own timezone. Gotcha: this Fraunces build has no tabular figures (no `tnum`; "1" is ~30%
+  narrower than "0"), so `tabular-nums` does nothing and the clock's width changes almost
+  every second. Don't put anything after it on the same row — it would shift with every tick
+  (why the week moved to its own sticker).
+- **Week** (`.hero-week`, a tilted Bloom Sticker at the poster's top-left: "Viikko 48 · 23.–29.11.";
+  `#week-number` + `#week-range`): the ISO 8601 week
   (Monday start; week 1 holds the year's first Thursday — the Finnish convention) of today's
   Helsinki date, with that week's Monday–Sunday as the caption ("23.–29.11.", "30.11.–6.12.").
   `isoWeek()` does the maths on a UTC date built from Helsinki's Y/M/D, so DST can't shift it;

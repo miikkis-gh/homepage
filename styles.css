@@ -420,6 +420,52 @@ figure {
   color: var(--bloom-ink-muted);
 }
 
+/* ── Sticker: a word on a little pill of colour ───────── */
+.bloom-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bloom-space-1);
+  max-width: 100%;
+  vertical-align: middle;
+  min-height: var(--bloom-control-sm);
+  padding: var(--bloom-space-1) var(--bloom-space-3) var(--bloom-space-1) var(--bloom-space-2);
+  border-radius: var(--bloom-radius-pill);
+  color: var(--bloom-ink);
+}
+
+.bloom-sticker__word {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.bloom-sticker__dot {
+  flex: none;
+  width: var(--bloom-space-3);
+  height: var(--bloom-space-3);
+  margin: 0 var(--bloom-space-1);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.bloom-sticker--neutral {
+  background: var(--bloom-blue-tint);
+}
+
+.bloom-sticker--neutral .bloom-sticker__dot {
+  color: var(--bloom-blue);
+}
+
+/* Stuck on two degrees crooked: decorative contexts only */
+.bloom-sticker--tilt {
+  transform: rotate(-2deg);
+}
+
+/* The week sticker sits at the poster's top; the clock and links stay at its foot */
+.hero-week {
+  margin-bottom: auto;
+}
+
 /* ── Hero readouts: clock and location ────────────────── */
 .hero-readouts {
   display: flex;
@@ -1519,6 +1565,7 @@ html.lightbox-open {
 
   .bloom-sheet,
   .bloom-poster,
+  .bloom-sticker,
   .embed {
     border: var(--bloom-stroke-edge) solid CanvasText;
   }

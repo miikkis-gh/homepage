@@ -65,17 +65,17 @@
             <h1 class="visually-hidden" lang="en">miikkis.fi</h1>
             <div class="bloom-poster__inner">
                 <div class="bloom-poster__body">
+                    <!-- Week: a sticker at the poster's top, clear of the clock (whose width changes every second) -->
+                    <p class="bloom-sticker bloom-sticker--neutral bloom-sticker--tilt bloom-label hero-week">
+                        <span class="bloom-sticker__dot" aria-hidden="true"></span>
+                        <span class="bloom-sticker__word">Viikko <span id="week-number"></span> · <span id="week-range"></span></span>
+                    </p>
+
                     <div class="hero-readouts">
                         <div class="bloom-figure hero-clock">
                             <p class="bloom-figure__label bloom-label">Helsinki</p>
                             <p class="bloom-figure__value bloom-display" id="clock-time"></p>
                             <p class="bloom-figure__caption bloom-body-sm" id="clock-date"></p>
-                        </div>
-
-                        <div class="bloom-figure hero-week">
-                            <p class="bloom-figure__label bloom-label">Viikko</p>
-                            <p class="bloom-figure__value bloom-display" id="week-number"></p>
-                            <p class="bloom-figure__caption bloom-body-sm" id="week-range"></p>
                         </div>
 
                         <!-- Location disabled: remove `hidden` to bring it back (CSS and script follow it) -->
@@ -472,7 +472,7 @@
             year: 'numeric',
         });
 
-        // Week number beside the clock: ISO 8601 (weeks start on Monday; week 1 is
+        // Week number on the poster's sticker: ISO 8601 (weeks start on Monday; week 1 is
         // the one holding the year's first Thursday), as used in Finland, for
         // today's date in Helsinki. Caption is that week's Monday–Sunday.
         const weekNumberEl = document.getElementById('week-number');
