@@ -111,11 +111,17 @@ is unofficial/undocumented — if a card image ever breaks, just re-copy the lin
 **Location currently disabled** (2026-10-28): the `.hero-location` figure carries `hidden`, which hides
 it and skips the CSV fetch. Remove `hidden` to bring it back — nothing else needs changing.
 
-The poster (`.bloom-poster`, top of the page) shows two live readouts (`.bloom-figure`s
+The poster (`.bloom-poster`, top of the page) shows three live readouts (`.bloom-figure`s
 in `.hero-readouts`) above the link buttons:
 - **Clock** (`#clock-time` + `#clock-date`): ticks every second via `Intl.DateTimeFormat` with
   `timeZone: 'Europe/Helsinki'` — always Helsinki time regardless of visitor's
   own timezone.
+- **Week** (`.hero-week`: `#week-number` + `#week-range`, labelled "Viikko"): the ISO 8601 week
+  (Monday start; week 1 holds the year's first Thursday — the Finnish convention) of today's
+  Helsinki date, with that week's Monday–Sunday as the caption ("23.–29.11.", "30.11.–6.12.").
+  `isoWeek()` does the maths on a UTC date built from Helsinki's Y/M/D, so DST can't shift it;
+  date and week are only rewritten when the Helsinki day changes. Checked against year edges
+  (2026 and 2020 have a week 53) and DST days.
 - **Location** (`#location`): fetched once per load from `LOCATION_CSV_URL` in
   `index.html` — a separate published CSV of a "Location" sheet tab (own
   `gid`, distinct from Updates' `gid=0`) in the same spreadsheet. Row 1 is

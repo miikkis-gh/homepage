@@ -72,6 +72,12 @@
                             <p class="bloom-figure__caption bloom-body-sm" id="clock-date"></p>
                         </div>
 
+                        <div class="bloom-figure hero-week">
+                            <p class="bloom-figure__label bloom-label">Viikko</p>
+                            <p class="bloom-figure__value bloom-display" id="week-number"></p>
+                            <p class="bloom-figure__caption bloom-body-sm" id="week-range"></p>
+                        </div>
+
                         <!-- Location disabled: remove `hidden` to bring it back (CSS and script follow it) -->
                         <div class="bloom-figure hero-location" id="location-cell" hidden>
                             <div class="bloom-figure__body" id="location" hidden>
@@ -466,10 +472,48 @@
             year: 'numeric',
         });
 
+        // Week number beside the clock: ISO 8601 (weeks start on Monday; week 1 is
+        // the one holding the year's first Thursday), as used in Finland, for
+        // today's date in Helsinki. Caption is that week's Monday–Sunday.
+        const weekNumberEl = document.getElementById('week-number');
+        const weekRangeEl = document.getElementById('week-range');
+        const helsinkiDayParts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Europe/Helsinki',
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric',
+        });
+        const DAY_MS = 24 * 60 * 60 * 1000;
+
+        function isoWeek(now) {
+            const p = {};
+            helsinkiDayParts.formatToParts(now).forEach(({ type, value }) => { p[type] = Number(value); });
+            // Calendar arithmetic on a UTC date, so DST never shifts a day
+            const day = Date.UTC(p.year, p.month - 1, p.day);
+            const weekday = (new Date(day).getUTCDay() + 6) % 7; // Monday 0 … Sunday 6
+            const monday = new Date(day - weekday * DAY_MS);
+            const sunday = new Date(monday.getTime() + 6 * DAY_MS);
+            const thursday = new Date(monday.getTime() + 3 * DAY_MS);
+            const week = 1 + Math.floor((thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1)) / (7 * DAY_MS));
+            // "23.–29.11." in one month, "30.11.–6.12." across two
+            const range = monday.getUTCMonth() === sunday.getUTCMonth()
+                ? `${monday.getUTCDate()}.–${sunday.getUTCDate()}.${sunday.getUTCMonth() + 1}.`
+                : `${monday.getUTCDate()}.${monday.getUTCMonth() + 1}.–${sunday.getUTCDate()}.${sunday.getUTCMonth() + 1}.`;
+            return { week, range };
+        }
+
+        let clockDay = '';
         function updateClock() {
             const now = new Date();
             clockTimeEl.textContent = clockTimeFormatter.format(now);
-            clockDateEl.textContent = clockDateFormatter.format(now);
+            const date = clockDateFormatter.format(now);
+            if (date === clockDay) return;
+            // A new day in Helsinki (or the first tick): refresh the date and week
+            clockDay = date;
+            clockDateEl.textContent = date;
+            const { week, range } = isoWeek(now);
+            weekNumberEl.textContent = week;
+            weekRangeEl.textContent = range;
         }
 
         updateClock();
