@@ -3,22 +3,40 @@
 Static site (no build step, no dependencies) — plain `index.html` + `styles.css`.
 Deployed via GitHub Pages to miikkis.fi (see `CNAME`).
 
-## Design system: Etch
-The look follows the owner's **Etch** design system (a claude.ai Design System artifact:
-https://claude.ai/artifact/16p7erD6h3dQ3uGAmwy7GF — its `project/README.md` is the brand book).
-Etch ships React components; this site does not use them. Instead `styles.css` re-implements
-them in plain CSS on Etch's token values (`--etch-*` on `:root`, copied from its `tokens.json`,
-Dark theme only), and `index.html` carries a vanilla-JS port of its engraving drawer (`Engrave`,
-fills every `[data-motif]` box: `nest`, `lanes`, `ladder`, `bus`, `comb`).
+## Design system: Bloom
+The look follows the owner's **Bloom** design system (a claude.ai Design System artifact:
+https://claude.ai/artifact/C9obqZcj8QQWZXothq26EN — its `project/README.md` is the brand book).
+It replaced Etch (https://claude.ai/artifact/16p7erD6h3dQ3uGAmwy7GF) on 2026-11-27; Bloom's own
+README says not to mix the two on one page.
+Bloom ships React components; this site does not use them. Instead `styles.css` re-implements
+them in plain CSS on Bloom's token values (`--bloom-*` on `:root`, copied from its `tokens.json`)
+and keeps the bundle's class names (`bloom-poster`, `bloom-sheet`, `bloom-button`, `bloom-figure`,
+`bloom-choice`, `bloom-field`, `bloom-print`, type classes like `bloom-title`/`bloom-label`).
+`index.html` carries a vanilla-JS port of its Print drawer (`Print`, fills every `[data-print]` box:
+`blob`, `arch`, `halftone`, `burst`, `wave`, `dots`; optional `data-inks="pink blue"`, `data-seed`)
+and of Headline's shrink-to-fit.
+- **Themes:** Light (ink on warm paper) by default; Dark (black stock, inks screen instead of
+  multiply via `--bloom-blend`) under `@media (prefers-color-scheme: dark)` — follows the visitor's
+  system, no toggle. Both `theme-color` metas match `--bloom-paper`.
 Rules that matter when adding things:
-- Layout is a floor plan: a `.die` (metal frame + rails) holding `.cell`s. `.die--thin` for the
-  column panels; `.rails` is a transparent sub-grid whose gaps show the same metal.
-- Monochrome. No brand colours (service icons are `currentColor`), no rounded corners, no
-  shadows/glows/gradients except the metal, no entrance animations. Colour only for warnings.
-  **Owner-approved exception:** the Katson section uses YouTube red (`--youtube-red`, not an Etch
-  token) for its heading logo (red body + white play triangle) and the `.channel-group` labels.
-- Labels are `.micro` (Geist Mono, uppercase). Links are `a.cell` with a chevron (`#chevron` symbol).
-- Fonts: `fonts/Geist-Variable.woff2` and `fonts/GeistMono-Variable.woff2` (self-hosted, OFL).
+- Layout is a poster: one `.bloom-poster` hero (headline, clock, link buttons; a Print bleeding off
+  the edge), then columns (`.col`) of `.bloom-sheet`s on paper — no borders, no rules, no cards in
+  cards; a change of stock (`bloom-ground--sheet|pink|yellow|teal|blue`) is the boundary.
+  `.bloom-sheet--art` + a `[data-print]` is pure decoration (never text on a Print); `.col-art`
+  at the foot of the price column stretches to meet the playlists column.
+- Round everything (`--bloom-radius-*`), sentence case always (no uppercase labels), words in
+  `--bloom-ink`; `--bloom-blue` is the only ink used as text (links). Pink in a control means "on"
+  and gets an ink rim. Depth is a slipped blue plate (`--bloom-slip`), never a shadow.
+  One printed (pink) button per view — it's the Spotify link.
+  **Owner-approved exception:** the Katson section uses YouTube red (not a Bloom token): the heading
+  logo in brand `--youtube-red`, the `.channel-group` labels in `--youtube-red-text` (a darker /
+  lighter red per theme so the small text holds 4.5:1).
+- The Spotify embeds no longer pass `theme=0` (the black player), so each takes its cover art's
+  colour, like a printed picture on its own sheet.
+- Labels are `.bloom-label` (Figtree 15px bold). Big type is Fraunces (`bloom-headline-md`,
+  `bloom-display`, `bloom-title`, `bloom-heading`) with its SOFT/WONK axes.
+- Fonts: `fonts/Fraunces-Variable.woff2` and `fonts/Figtree-Variable.woff2` (self-hosted, OFL;
+  licence texts next to them), both copied from the Bloom artifact.
 
 **Workflow:** commit and push changes straight to `main` — no feature branches or PRs
 (owner's preference). Every push to `main` deploys live, so test locally first.
@@ -35,7 +53,7 @@ switches `.columns` to a two-column price | playlists grid (via `:has()` in `sty
 skips the CSV fetch. Remove `hidden` to bring it back — nothing else needs changing.
 
 `#tweet-feed` (in `.col-updates`) renders a live post feed, not static content; each post is a
-`.cell`, headed by its date (no author line — the masthead names the page). Source is a published
+compact `.bloom-sheet` (`.tweet-card`), headed by its date (no author line — the poster names the page). Source is a published
 Google Sheet (CSV), URL hardcoded in `index.html` as `UPDATES_CSV_URL`. Columns:
 `date`, `text`, `image` (optional) — header row is optional (parser auto-detects it;
 without one, columns are assumed to be in that order), dates accept either
@@ -88,19 +106,19 @@ images closest to 1:1 or 4:3 crop least. The Google Photos direct-link trick
 is unofficial/undocumented — if a card image ever breaks, just re-copy the link.
 
 ## Live clock & location
-**Location currently disabled** (2026-10-28): the `.hero-location` cell carries `hidden`, which hides
-it, widens the clock to fill its place (via `:has()` in `styles.css`) and skips the CSV fetch. Remove
-`hidden` to bring it back — nothing else needs changing.
+**Location currently disabled** (2026-10-28): the `.hero-location` figure carries `hidden`, which hides
+it and skips the CSV fetch. Remove `hidden` to bring it back — nothing else needs changing.
 
-The hero die (`.die--hero`, under the "MIIKKIS.FI" masthead) shows two live readouts beside the links:
+The poster (`.bloom-poster`, under the "Miikkis.fi" headline) shows two live readouts (`.bloom-figure`s
+in `.hero-readouts`) above the link buttons:
 - **Clock** (`#clock-time` + `#clock-date`): ticks every second via `Intl.DateTimeFormat` with
   `timeZone: 'Europe/Helsinki'` — always Helsinki time regardless of visitor's
   own timezone.
 - **Location** (`#location`): fetched once per load from `LOCATION_CSV_URL` in
   `index.html` — a separate published CSV of a "Location" sheet tab (own
   `gid`, distinct from Updates' `gid=0`) in the same spreadsheet. Row 1 is
-  `place,date` (date as `D.M.YYYY`); the page shows the place and "Saapunut D.M." and leaves
-  the cell as pure engraving if the date is missing or older than `LOCATION_MAX_AGE_MS`
+  `place,date` (date as `D.M.YYYY`); the page shows the place and "Saapunut D.M.", and the
+  figure takes no room at all if the date is missing or older than `LOCATION_MAX_AGE_MS`
   (7 days).
 
 The Location tab is written externally: an iPhone Shortcuts personal
@@ -143,9 +161,14 @@ Tomorrow's prices appear once published (usually early afternoon), so the chart 
 48h or 24h wide depending on the time of day.
 - Fetched once per load; every 30 s the page only checks whether the 15-min slot
   changed and, if so, redraws the "now" marker/headline from the cached data.
-- Chart is hand-built inline SVG (no library). Hover/touch shows a crosshair +
+- Chart is hand-built inline SVG (no library), drawn at its box's own width in px (so axis
+  labels stay 13px) and redrawn when that width changes. Blue stepped line over a pink ink
+  wash; "now" is a pink dot with an ink rim. Hover/touch shows a crosshair +
   tooltip; the SVG is focusable and Left/Right arrows step through slots. A
   "Table view" `<details>` lists every slot, so nothing depends on hover.
+- The Pörssi / Kokonaishinta switch is a Bloom Choice built on native radios
+  (`.bloom-choice__option:has(input:checked)` prints it pink); the company picker is a native
+  `<select>` in a Bloom Field box.
 - All times are formatted in `Europe/Helsinki`, like the clock.
 - Other Finnish price APIs (porssisahko.net, sahkohinta-api.fi) have no CORS headers, so
   they can't be called from the browser; spot-hinta.fi has no history endpoint.
@@ -180,14 +203,16 @@ Tomorrow's prices appear once published (usually early afternoon), so the chart 
 Service logos (Spotify/Suno links, plus the YouTube heading logo in `index.html`) are sourced from
 the Simple Icons project (`cdn.jsdelivr.net/npm/simple-icons/icons/<name>.svg`) for
 accurate paths — don't hand-draw new ones if adding more services. The W Social link's "W" is hand-drawn (Simple Icons has
-no W Social logo) after the shape of wsocial.eu's own icon. Per Etch they're drawn in
-`currentColor`, not their brand colours — except the YouTube heading logo, which is red (see Etch above).
+no W Social logo) after the shape of wsocial.eu's own icon. They're drawn in `currentColor`
+(ink on the buttons), not their brand colours — except the YouTube heading logo, which is red
+(see Bloom above). UI icons (arrows, check, chevron, close, info, flower) are Bloom's own glyphs,
+as `<symbol>`s (`#i-…`) at the top of `<body>`.
 
 ## Disabled hero links
-Suno and Notes are **currently disabled** (2026-10-25): their `<a class="cell cell--link">` carry
-`hidden`. Remove `hidden` to restore them — no CSS change needed: `.hero-links` is a rails sub-grid
-that splits the 8 columns beside the art equally among however many links are visible (desktop), or
-sets them two per row with an odd last one spanning the full row (narrower breakpoints).
+Suno and Notes are **currently disabled** (2026-10-25): their `<a class="bloom-button …">` carry
+`hidden`. Remove `hidden` to restore them — no CSS change needed: `.hero-links` is a wrapping row
+of pill buttons in the poster (on phones each grows to fill its row). Spotify is the one printed
+(pink) button; the rest are `bloom-button--default`.
 
 ## Notes link
 The last link cell ("Notes") points to the Finnish-language notes site at `https://i.miikkis.fi` —
@@ -196,10 +221,10 @@ Nothing from it lives in this repo. Its icon is the handbook's own logo
 (MkDocs Material's default `material/library`), so the two match.
 
 ## YouTube channels
-Third column, below Playlists, headed "Katson" ("Watching"): a hardcoded list of link cells
-(`.channel-links`). To add one, copy an `<a class="cell">` in `index.html`
-and change the `@handle` URL and name, under the right `.channel-group` category
-label (Uutiset ja politiikka / Tutkiva journalismi / Tiede ja koulutus). The YouTube logo
+Below Playlists, headed "Katson" ("Watching"): a hardcoded list of links on one blue-tint sheet
+(`.channel-sheet`). To add one, copy an `<li><a class="channel-link">` in `index.html`
+and change the `@handle` URL and name, in the `.channel-list` under the right `.channel-group`
+category label (Uutiset ja politiikka / Tutkiva journalismi / Tiede ja koulutus). The YouTube logo
 is from Simple Icons.
 
 ## Deploy allowlist

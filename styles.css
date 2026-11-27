@@ -1,88 +1,140 @@
 /* ========================================
    miikkis homepage
-   Built on the Etch design system: a processor die on black. Metal frame and
-   rails, square cells, engraved line-work, monochrome. Dark theme only.
-   Token values are copied from Etch's tokens.json (names kept, --etch-*).
+   Built on the Bloom design system: a risograph print. A few flat inks laid on
+   warm paper, overprinting where they cross, slightly out of register. Round,
+   airy, chromatic; every layout a poster. Light theme (ink on paper) by default,
+   Dark (the same inks on black stock) when the visitor's system asks for it.
+   Token values are copied from Bloom's tokens.json (names kept, --bloom-*);
+   component rules follow Bloom's bundle.css and keep its class names.
    ======================================== */
 
 @font-face {
-  font-family: 'Geist';
-  src: url('fonts/Geist-Variable.woff2') format('woff2');
+  font-family: 'Fraunces';
+  src: url('fonts/Fraunces-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Geist Mono';
-  src: url('fonts/GeistMono-Variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Figtree';
+  src: url('fonts/Figtree-Variable.woff2') format('woff2');
+  font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Colour */
-  --etch-void: #000000;
-  --etch-cell: #050505;
-  --etch-cell-hover: #0d0d0d;
-  --etch-cell-active: #171717;
-  --etch-trace-faint: #2a2a2a;
-  --etch-trace: #7a7a7a;
-  --etch-edge: #8c8c8c;
-  --etch-metal-hi: #f0f0f0;
-  --etch-metal-mid: #a3a3a3;
-  --etch-metal-lo: #5c5c5c;
-  --etch-on-metal: #0a0a0a;
-  --etch-ink: #ececec;
-  --etch-ink-muted: #a0a0a0;
-  --etch-ink-faint: #808080;
-  --etch-heat: #ffb224;
-  --etch-fault: #ff5c4d;
-  --etch-focus: var(--etch-ink);
-  --youtube-red: #ff0000; /* not Etch: brand red, Katson section only */
+  /* Colour: Light (ink on warm paper) */
+  --bloom-paper: #f4ede0;
+  --bloom-sheet: #fcf9f3;
+  --bloom-well: #e7decd;
+  --bloom-pink: #ff48b0;
+  --bloom-pink-tint: #fad5e3;
+  --bloom-yellow: #ffe800;
+  --bloom-yellow-tint: #f9efb6;
+  --bloom-teal: #00838a;
+  --bloom-teal-tint: #d3e8e2;
+  --bloom-blue: #3d5588;
+  --bloom-blue-tint: #dde1ef;
+  --bloom-on-pink: #221f1b;
+  --bloom-on-yellow: #221f1b;
+  --bloom-on-teal: #ffffff;
+  --bloom-on-blue: #ffffff;
+  --bloom-ink: #221f1b;
+  --bloom-ink-muted: #4f473e;
+  --bloom-ink-faint: #625a4f;
+  --bloom-edge: #7a7164;
+  --bloom-good: #006b5a;
+  --bloom-warn: #875200;
+  --bloom-fault: #b5271f;
+  --bloom-on-fault: #ffffff;
+  --bloom-focus: var(--bloom-blue);
+  --bloom-blend: multiply;
+
+  /* Not Bloom: YouTube red, Katson section only. The logo is the brand red;
+     the category labels use a shade that holds 4.5:1 on every Bloom ground. */
+  --youtube-red: #ff0000;
+  --youtube-red-text: #c4000b;
 
   /* Type */
-  --font-etch-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-etch-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --font-bloom-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-bloom-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
   /* Spacing */
-  --etch-space-1: 4px;
-  --etch-space-2: 8px;
-  --etch-space-3: 12px;
-  --etch-space-4: 16px;
-  --etch-space-6: 24px;
-  --etch-space-8: 32px;
-  --etch-space-12: 48px;
-  --etch-space-16: 64px;
+  --bloom-space-1: 4px;
+  --bloom-space-2: 8px;
+  --bloom-space-3: 12px;
+  --bloom-space-4: 16px;
+  --bloom-space-6: 24px;
+  --bloom-space-8: 32px;
+  --bloom-space-12: 48px;
+  --bloom-space-16: 64px;
+  --bloom-space-24: 96px;
+  --bloom-space-32: 128px;
+
+  /* Radius: nothing has a sharp corner */
+  --bloom-radius-sm: 10px;
+  --bloom-radius-md: 18px;
+  --bloom-radius-lg: 32px;
+  --bloom-radius-xl: 56px;
+  --bloom-radius-pill: 999px;
 
   /* Stroke */
-  --etch-stroke-hair: 1px;
-  --etch-stroke-edge: 1px;
-  --etch-stroke-rail: 6px;
-  --etch-stroke-frame: 14px;
-  --etch-stroke-frame-thin: 6px;
-  --etch-stroke-ring: 2px;
-  --etch-stroke-seam: 2px;
+  --bloom-stroke-edge: 2px;
+  --bloom-stroke-ring: 3px;
+
+  /* Slip: depth is a slipped plate, never a shadow */
+  --bloom-slip: 4px;
+  --bloom-slip-lift: 2px;
+  --bloom-register: 3px;
 
   /* Size */
-  --etch-control-sm: 28px;
-  --etch-control-md: 36px;
-  --etch-control-lg: 44px;
-  --etch-icon: 16px;
+  --bloom-control-sm: 32px;
+  --bloom-control-md: 44px;
+  --bloom-control-lg: 56px;
+  --bloom-icon: 20px;
 
-  /* Motion, light, depth */
-  --etch-duration: 120ms;
-  --etch-angle-light: 135deg;
-  --etch-bevel: inset 1px 1px 0 #ffffff66, inset -1px -1px 0 #00000099;
-  --etch-cut: inset 0 0 0 1px #000000;
-  --etch-lift: 0 0 0 1px #2a2a2a, 0 24px 48px -8px #000000e6;
+  /* Motion */
+  --bloom-duration: 260ms;
+  --bloom-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* The one metal, and its plated (bright-half) variant */
-  --etch-metal: linear-gradient(var(--etch-angle-light), var(--etch-metal-hi) 0%, var(--etch-metal-mid) 46%, var(--etch-metal-lo) 100%);
-  --etch-plate: linear-gradient(var(--etch-angle-light), var(--etch-metal-hi) 0%, var(--etch-metal-mid) 100%);
+  /* Page gutter */
+  --gutter: var(--bloom-space-16);
+}
+
+/* Colour: Dark (the same inks screen-printed on black stock) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bloom-paper: #1b1916;
+    --bloom-sheet: #25221e;
+    --bloom-well: #0f0e0c;
+    --bloom-pink: #ff5dbe;
+    --bloom-pink-tint: #3d2532;
+    --bloom-yellow: #ffe433;
+    --bloom-yellow-tint: #3d3313;
+    --bloom-teal: #2bbcb8;
+    --bloom-teal-tint: #1f3533;
+    --bloom-blue: #92a8e8;
+    --bloom-blue-tint: #2a2d3a;
+    --bloom-on-pink: #1b1916;
+    --bloom-on-yellow: #1b1916;
+    --bloom-on-teal: #1b1916;
+    --bloom-on-blue: #1b1916;
+    --bloom-ink: #f4ede0;
+    --bloom-ink-muted: #cfc6b7;
+    --bloom-ink-faint: #aaa193;
+    --bloom-edge: #8f8677;
+    --bloom-good: #4fd6b0;
+    --bloom-warn: #ffc24a;
+    --bloom-fault: #ff7d70;
+    --bloom-on-fault: #1b1916;
+    --bloom-blend: screen;
+    --youtube-red-text: #ff6b6b;
+  }
 }
 
 /* Base */
@@ -101,11 +153,11 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  font-family: var(--font-etch-sans);
-  font-size: 15px;
-  line-height: 22px;
-  background: var(--etch-void);
-  color: var(--etch-ink);
+  font-family: var(--font-bloom-sans);
+  font-size: 18px;
+  line-height: 28px;
+  background: var(--bloom-paper);
+  color: var(--bloom-ink);
   overflow-x: hidden;
 }
 
@@ -113,24 +165,14 @@ h1,
 h2,
 h3,
 p,
-blockquote {
+blockquote,
+figure {
   margin: 0;
 }
 
 ::selection {
-  background: var(--etch-ink);
-  color: var(--etch-void);
-}
-
-/* Silkscreen label: every label above or inside a cell */
-.micro {
-  font-family: var(--font-etch-mono);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--etch-ink-muted);
+  background: var(--bloom-yellow);
+  color: var(--bloom-on-yellow);
 }
 
 .visually-hidden {
@@ -145,312 +187,298 @@ blockquote {
   border: 0;
 }
 
-/* ── Page ─────────────────────────────────────────────── */
-.page {
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: var(--etch-space-12);
+/* ── Type styles (Bloom's tokens.json type groups) ────── */
+.bloom-headline-lg,
+.bloom-headline-md,
+.bloom-display,
+.bloom-title,
+.bloom-heading {
+  font-family: var(--font-bloom-serif);
 }
 
-.masthead {
-  margin-bottom: var(--etch-space-6);
+/* Fraunces at its softest. Headlines lean (WONK 1); everything else stands up straight. */
+.bloom-headline-lg,
+.bloom-headline-md {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
-/* Marking: the one metal-filled designation on the page */
-.marking {
-  display: inline-block;
-  max-width: 100%;
-  font-size: clamp(56px, 11vw, 96px);
+.bloom-display,
+.bloom-title,
+.bloom-heading {
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+}
+
+.bloom-headline-lg {
+  font-size: 128px;
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.bloom-headline-md {
+  font-size: 80px;
   line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.bloom-display {
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.bloom-title {
+  font-size: 36px;
+  line-height: 42px;
   font-weight: 700;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  background: linear-gradient(var(--etch-angle-light), var(--etch-ink) 12%, var(--etch-metal-mid) 96%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  padding-bottom: 0.04em;
+  letter-spacing: -0.005em;
 }
 
-/* ── Die: metal frame (padding) and rails (gap) ───────── */
-.die {
-  position: relative;
-  display: grid;
-  gap: var(--etch-stroke-rail);
-  padding: var(--etch-stroke-frame);
-  background: var(--etch-metal);
-  box-shadow: var(--etch-bevel);
-  min-width: 0;
+.bloom-heading {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
 }
 
-.die--thin {
-  padding: var(--etch-stroke-frame-thin);
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
+.bloom-lead {
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 500;
 }
 
-/* A transparent sub-grid inside a Die (the feed, the channel list): its gaps
-   show the same metal, so its children read as ordinary cells */
-.rails {
-  display: grid;
-  gap: var(--etch-stroke-rail);
-  grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
+.bloom-body {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
 }
 
-/* ── Cell: one block of the floor plan ────────────────── */
-.cell {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  background: var(--etch-cell);
-  color: var(--etch-ink);
-  box-shadow: var(--etch-cut);
-  padding: var(--etch-space-4);
+.bloom-body-sm {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
 }
 
-.cell-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--etch-space-2);
-  height: 100%;
+.bloom-label {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
 }
 
-.cell-body[hidden] {
-  display: none;
+.bloom-control {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
 }
 
-/* Engraving fills its cell; full trace when the cell is empty, faint and
-   faded out towards the text when content sits on it */
-.engraving {
+/* ── Grounds: paper, a whiter sheet, and four tints ───── */
+.bloom-ground--paper { background: var(--bloom-paper); }
+.bloom-ground--sheet { background: var(--bloom-sheet); }
+.bloom-ground--pink { background: var(--bloom-pink-tint); }
+.bloom-ground--yellow { background: var(--bloom-yellow-tint); }
+.bloom-ground--teal { background: var(--bloom-teal-tint); }
+.bloom-ground--blue { background: var(--bloom-blue-tint); }
+
+/* ── Icon ─────────────────────────────────────────────── */
+.bloom-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--bloom-icon);
+  height: var(--bloom-icon);
+  vertical-align: middle;
+}
+
+/* ── Print: two inks overprinted, drawn by the page script ── */
+.bloom-print {
   position: absolute;
   inset: 0;
-  display: block;
-  color: var(--etch-trace);
+  overflow: hidden;
   pointer-events: none;
 }
 
-.engraving svg {
+.bloom-print__svg {
   display: block;
+}
+
+.bloom-print__ink {
+  mix-blend-mode: var(--bloom-blend);
+}
+
+/* The second ink drifts out of register, down and right */
+.bloom-print__ink + .bloom-print__ink {
+  transform: translate(var(--bloom-register), var(--bloom-register));
+}
+
+.bloom-print__ink--pink { color: var(--bloom-pink); }
+.bloom-print__ink--yellow { color: var(--bloom-yellow); }
+.bloom-print__ink--teal { color: var(--bloom-teal); }
+.bloom-print__ink--blue { color: var(--bloom-blue); }
+
+/* ── Page ─────────────────────────────────────────────── */
+.page {
   width: 100%;
-  height: 100%;
-}
-
-.cell--under > .engraving {
-  color: var(--etch-trace-faint);
-  -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 92%);
-  mask-image: linear-gradient(90deg, transparent 40%, #000 92%);
-}
-
-/* Section header cell at the top of each column Die */
-.cell--head {
-  display: flex;
-  align-items: center;
-  gap: var(--etch-space-2);
-  min-height: 52px;
-}
-
-.cell--head .micro {
-  position: relative;
-  color: var(--etch-ink);
-}
-
-.head-icon {
-  position: relative;
-  display: block;
-  width: var(--etch-icon);
-  height: var(--etch-icon);
-  color: var(--etch-ink-muted);
-}
-
-/* The one brand-colour exception: YouTube red on the Katson logo + category labels */
-.head-icon--youtube {
-  color: var(--youtube-red);
-}
-
-/* Engraving-only filler at the foot of a column */
-.cell--art {
-  min-height: 72px;
-  padding: 0;
-}
-
-/* ── Interactive cells: links ─────────────────────────── */
-a.cell {
-  display: block;
-  text-decoration: none;
-  transition: background-color var(--etch-duration) linear;
-}
-
-a.cell:hover {
-  background: var(--etch-cell-hover);
-}
-
-a.cell:active {
-  background: var(--etch-cell-active);
-}
-
-/* Inner focus outline, since the cell clips an outer ring */
-a.cell:focus-visible {
-  outline: var(--etch-stroke-ring) solid var(--etch-focus);
-  outline-offset: calc(-1 * (var(--etch-stroke-ring) + var(--etch-space-1)));
-}
-
-/* Chevron marker: clickable cells never pass for static ones */
-.cell-go {
-  position: absolute;
-  top: var(--etch-space-3);
-  right: var(--etch-space-3);
-  width: var(--etch-icon);
-  height: var(--etch-icon);
-  color: var(--etch-ink-faint);
-  transition: color var(--etch-duration) linear;
-}
-
-a.cell:hover .cell-go,
-a.cell:focus-visible .cell-go {
-  color: var(--etch-ink);
-}
-
-/* ── Hero die: clock, location, links, engraved core ──── */
-.die--hero {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(156px, auto) minmax(116px, auto);
-  margin-bottom: var(--etch-space-12);
-}
-
-.die--hero .cell {
-  padding: var(--etch-space-6);
-}
-
-.hero-clock,
-.hero-location {
-  grid-column: span 4;
-}
-
-/* Location disabled (`hidden` on .hero-location): the clock takes its place too */
-.hero-location[hidden] {
-  display: none;
-}
-
-.die--hero:has(> .hero-location[hidden]) > .hero-clock {
-  grid-column: span 8;
-}
-
-.hero-art {
-  grid-column: span 4;
-  grid-row: span 2;
-  padding: 0;
-}
-
-/* Links share the 8 columns beside the art equally, however many are shown */
-.hero-links {
-  grid-column: span 8;
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-}
-
-.die--hero .cell--link {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--bloom-space-8) var(--gutter) var(--bloom-space-16);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--etch-space-4);
-  padding: var(--etch-space-4);
-  padding-right: calc(var(--etch-space-4) + var(--etch-icon));
+  gap: var(--bloom-space-16);
 }
 
-/* Disabled links (`hidden`): the rest widen to fill the row */
-.die--hero .cell--link[hidden] {
-  display: none;
-}
-
-.link-icon {
-  display: block;
-  width: 22px;
-  height: 22px;
-  color: var(--etch-ink-muted);
-  transition: color var(--etch-duration) linear;
-}
-
-.link-icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-a.cell:hover .link-icon,
-a.cell:focus-visible .link-icon {
-  color: var(--etch-ink);
-}
-
-.link-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.link-name {
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--etch-ink);
-}
-
-.link-host {
+/* ── Poster: the hero (headline, clock, links; a Print bleeding off the edge) ── */
+.bloom-poster {
+  container-type: inline-size;
+  position: relative;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  border-radius: var(--bloom-radius-xl);
+  color: var(--bloom-ink);
 }
 
-/* Readouts */
-.readout-value {
-  font-size: 40px;
-  line-height: 44px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-  color: var(--etch-ink);
+.bloom-poster__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: 480px;
 }
 
-.readout-place {
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--etch-ink);
-  overflow-wrap: anywhere;
+.bloom-poster__body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--bloom-space-8);
+  padding: var(--bloom-space-12);
 }
 
-.readout-caption {
-  margin-top: auto;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--etch-ink-muted);
+.bloom-poster__art {
+  position: relative;
+  min-height: 100%;
 }
 
-.readout-caption::first-letter {
+/* The art box bleeds past the poster's edge, so the print is cut by it */
+.bloom-poster__art > .bloom-print {
+  inset: calc(-1 * var(--bloom-space-12)) calc(-1 * var(--bloom-space-24)) calc(-1 * var(--bloom-space-12)) 0;
+}
+
+@container (max-width: 719px) {
+  .bloom-poster__inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .bloom-poster__art {
+    order: -1;
+    min-height: 0;
+    height: calc(var(--bloom-space-32) * 1.75);
+  }
+
+  .bloom-poster__art > .bloom-print {
+    inset: calc(-1 * var(--bloom-space-24)) calc(-1 * var(--bloom-space-12)) 0;
+  }
+
+  .bloom-poster__body {
+    padding: var(--bloom-space-8);
+    padding-top: var(--bloom-space-6);
+  }
+}
+
+/* ── Headline: Fraunces at its softest, a second ink slipped behind it ── */
+.bloom-headline {
+  max-width: 100%;
+  color: var(--bloom-ink);
+  text-wrap: balance;
+}
+
+.bloom-headline--pink {
+  text-shadow: 0.04em 0.04em 0 var(--bloom-pink);
+}
+
+/* On phones a headline steps down one size */
+@media (max-width: 599px) {
+  .bloom-headline.bloom-headline-lg {
+    font-size: 80px;
+    line-height: 0.92;
+  }
+
+  .bloom-headline.bloom-headline-md {
+    font-size: 56px;
+    line-height: 0.95;
+  }
+}
+
+/* ── Figure: a number that matters ────────────────────── */
+.bloom-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-1);
+  min-width: 0;
+  color: var(--bloom-ink);
+}
+
+.bloom-figure__label {
+  color: var(--bloom-ink-muted);
+}
+
+.bloom-figure__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--bloom-space-2);
+}
+
+.bloom-figure__value {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.bloom-figure__unit {
+  color: var(--bloom-ink-muted);
+}
+
+.bloom-figure__caption {
+  margin-top: var(--bloom-space-1);
+  color: var(--bloom-ink-muted);
+}
+
+/* ── Hero readouts: clock and location ────────────────── */
+.hero-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--bloom-space-6) var(--bloom-space-12);
+}
+
+/* Location disabled (`hidden`) or not loaded yet: it takes no room */
+.hero-location[hidden],
+.hero-location:has(> .bloom-figure__body[hidden]) {
+  display: none;
+}
+
+.bloom-figure__body {
+  display: contents;
+}
+
+.bloom-figure__body[hidden] {
+  display: none;
+}
+
+.hero-clock .bloom-figure__caption::first-letter {
   text-transform: uppercase;
 }
 
+.readout-place {
+  overflow-wrap: anywhere;
+}
+
 /* Location label + info tooltip */
-.cell-label {
+.figure-label {
   display: flex;
   align-items: center;
-  gap: var(--etch-space-1);
-}
-
-/* The location cell clips (it's a cell), so let its tooltip escape */
-.hero-location {
-  overflow: visible;
-}
-
-.hero-location > .engraving {
-  overflow: hidden;
+  gap: var(--bloom-space-1);
 }
 
 .location-info {
@@ -458,50 +486,44 @@ a.cell:focus-visible .link-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin: -4px 0;
+  width: var(--bloom-control-sm);
+  height: var(--bloom-control-sm);
+  margin: -6px 0;
   padding: 0;
   border: none;
+  border-radius: 50%;
   background: none;
-  color: var(--etch-ink-faint);
+  color: var(--bloom-ink-muted);
   cursor: pointer;
-  transition: color var(--etch-duration) linear;
+  transition: color var(--bloom-duration) var(--bloom-ease), background-color var(--bloom-duration) var(--bloom-ease);
 }
 
 .location-info:hover,
-.location-info:focus-visible,
 .location-info.open {
-  color: var(--etch-ink);
-}
-
-.location-info svg {
-  width: var(--etch-icon);
-  height: var(--etch-icon);
+  color: var(--bloom-ink);
+  background: var(--bloom-yellow-tint);
 }
 
 .location-tooltip {
   position: absolute;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + var(--bloom-space-2));
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  max-width: 240px;
-  font-family: var(--font-etch-sans);
-  font-size: 13px;
-  line-height: 20px;
+  max-width: 260px;
+  font-size: 15px;
+  line-height: 22px;
   font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
   text-align: left;
-  color: var(--etch-ink);
-  background: var(--etch-cell);
-  box-shadow: var(--etch-lift);
-  padding: var(--etch-space-2) var(--etch-space-3);
+  color: var(--bloom-ink);
+  background: var(--bloom-sheet);
+  border-radius: var(--bloom-radius-md);
+  box-shadow: var(--bloom-slip) var(--bloom-slip) 0 0 var(--bloom-blue);
+  padding: var(--bloom-space-2) var(--bloom-space-3);
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--etch-duration) linear;
+  transition: opacity var(--bloom-duration) var(--bloom-ease);
   z-index: 10;
 }
 
@@ -512,13 +534,123 @@ a.cell:focus-visible .link-icon {
   visibility: visible;
 }
 
+/* ── Button: pills; links in the poster ───────────────── */
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bloom-space-3);
+  /* room for the printed button's slipped plate */
+  padding-bottom: var(--bloom-slip);
+}
+
+.bloom-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bloom-space-2);
+  max-width: 100%;
+  min-height: var(--bloom-control-md);
+  margin: 0;
+  padding: var(--bloom-space-2) var(--bloom-space-6);
+  border: var(--bloom-stroke-edge) solid var(--bloom-edge);
+  border-radius: var(--bloom-radius-pill);
+  background: var(--bloom-sheet);
+  color: var(--bloom-ink);
+  font-family: var(--font-bloom-sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--bloom-duration) var(--bloom-ease), border-color var(--bloom-duration) var(--bloom-ease),
+    transform var(--bloom-duration) var(--bloom-ease), box-shadow var(--bloom-duration) var(--bloom-ease);
+}
+
+.bloom-button[hidden] {
+  display: none;
+}
+
+.bloom-button--sm {
+  min-height: var(--bloom-control-sm);
+  padding: var(--bloom-space-1) var(--bloom-space-4);
+}
+
+.bloom-button--lg {
+  min-height: var(--bloom-control-lg);
+  padding: var(--bloom-space-3) var(--bloom-space-6);
+}
+
+.bloom-button--icon {
+  width: var(--bloom-control-md);
+  padding: 0;
+}
+
+.bloom-button--icon.bloom-button--lg {
+  width: var(--bloom-control-lg);
+}
+
+.bloom-button--default:hover {
+  background: var(--bloom-yellow-tint);
+  border-color: var(--bloom-ink-muted);
+}
+
+.bloom-button--default:active {
+  background: var(--bloom-well);
+}
+
+/* Printed: pink ink on a blue plate that has slipped down and right */
+.bloom-button--print {
+  border-color: transparent;
+  background: var(--bloom-pink);
+  color: var(--bloom-on-pink);
+  box-shadow: var(--bloom-slip) var(--bloom-slip) 0 0 var(--bloom-blue);
+}
+
+.bloom-button--print:hover {
+  transform: translate(calc(-1 * var(--bloom-slip-lift)), calc(-1 * var(--bloom-slip-lift)));
+  box-shadow: calc(var(--bloom-slip) + var(--bloom-slip-lift)) calc(var(--bloom-slip) + var(--bloom-slip-lift)) 0 0 var(--bloom-blue);
+}
+
+.bloom-button--print:active {
+  transform: translate(var(--bloom-slip), var(--bloom-slip));
+  box-shadow: 0 0 0 0 var(--bloom-blue);
+}
+
+.bloom-button:focus-visible {
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
+  outline-offset: var(--bloom-stroke-ring);
+}
+
+/* The external-link arrow fades back so the name leads */
+.button-go {
+  opacity: 0.7;
+}
+
 /* ── Columns: price | updates | playlists ─────────────── */
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
   grid-template-areas: "price updates lists";
-  gap: var(--etch-space-8);
-  align-items: start;
+  gap: var(--bloom-space-12) var(--bloom-space-8);
+  align-items: stretch;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
+  min-width: 0;
+}
+
+.col-title {
+  display: flex;
+  align-items: center;
+  gap: var(--bloom-space-3);
+  color: var(--bloom-ink);
+}
+
+/* A second section inside a column sits a step further off */
+.col-title--next {
+  margin-top: var(--bloom-space-6);
 }
 
 .col-updates {
@@ -543,30 +675,70 @@ a.cell:focus-visible .link-icon {
   grid-area: lists;
 }
 
-/* ── Updates feed ─────────────────────────────────────── */
-.tweet-card {
+/* ── Sheet: a block of content on its own stock ───────── */
+.bloom-sheet {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--bloom-radius-lg);
+  color: var(--bloom-ink);
+}
+
+.bloom-sheet[hidden] {
+  display: none;
+}
+
+.bloom-sheet__body {
+  position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: var(--etch-space-2);
+  gap: var(--bloom-space-3);
+  padding: var(--bloom-space-8);
+}
+
+.bloom-sheet--compact {
+  border-radius: var(--bloom-radius-md);
+}
+
+.bloom-sheet--compact .bloom-sheet__body {
+  gap: var(--bloom-space-2);
+  padding: var(--bloom-space-6);
+}
+
+/* Pure print: no text ever sits on it */
+.bloom-sheet--art {
+  overflow: hidden;
+  min-height: calc(var(--bloom-space-32) + var(--bloom-space-12));
+}
+
+/* The print at a column's foot takes whatever height the column has left */
+.col-art {
+  flex: 1 1 auto;
+  min-height: calc(var(--bloom-space-32) + var(--bloom-space-4));
+  max-height: calc(var(--bloom-space-32) * 3);
+}
+
+/* ── Updates feed ─────────────────────────────────────── */
+.tweet-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
+  min-width: 0;
 }
 
 .tweet-date {
+  color: var(--bloom-ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .tweet-text {
-  font-size: 15px;
-  line-height: 22px;
-  color: var(--etch-ink);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
-/* Quote: a silkscreen label, then the quoted text in muted ink */
+/* Quote: a label, then the quoted text in muted ink */
 .tweet-quote {
-  font-size: 15px;
-  line-height: 22px;
-  color: var(--etch-ink-muted);
+  color: var(--bloom-ink-muted);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -574,14 +746,11 @@ a.cell:focus-visible .link-icon {
 .tweet-quote::before {
   content: "Lainaus";
   display: block;
-  margin-bottom: var(--etch-space-1);
-  font-family: var(--font-etch-mono);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--etch-ink-faint);
+  margin-bottom: var(--bloom-space-1);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--bloom-ink-faint);
 }
 
 .tweet-image {
@@ -591,33 +760,30 @@ a.cell:focus-visible .link-icon {
   object-fit: cover;
 }
 
-/* Clickable photo (opens the lightbox) */
+/* Clickable photo (opens the lightbox): a hovered photo lifts off a blue plate */
 .tweet-image-button {
-  position: relative;
   display: block;
   width: 100%;
-  margin-top: var(--etch-space-1);
+  margin-top: var(--bloom-space-1);
   padding: 0;
   border: 0;
-  background: none;
+  border-radius: var(--bloom-radius-md);
+  overflow: hidden;
+  background: var(--bloom-well);
   cursor: zoom-in;
+  transition: transform var(--bloom-duration) var(--bloom-ease), box-shadow var(--bloom-duration) var(--bloom-ease);
 }
 
-.tweet-image-button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 1px var(--etch-trace-faint);
-  transition: box-shadow var(--etch-duration) linear;
+.tweet-image-button:hover,
+.tweet-video:hover {
+  transform: translate(calc(-1 * var(--bloom-slip-lift)), calc(-1 * var(--bloom-slip-lift)));
+  box-shadow: calc(var(--bloom-slip) + var(--bloom-slip-lift)) calc(var(--bloom-slip) + var(--bloom-slip-lift)) 0 0 var(--bloom-blue);
 }
 
-.tweet-image-button:hover::after {
-  box-shadow: inset 0 0 0 1px var(--etch-edge);
-}
-
-.tweet-image-button:focus-visible {
-  outline: var(--etch-stroke-ring) solid var(--etch-focus);
-  outline-offset: var(--etch-stroke-ring);
+.tweet-image-button:focus-visible,
+.tweet-video:focus-visible {
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
+  outline-offset: var(--bloom-stroke-ring);
 }
 
 /* YouTube link in the image column: thumbnail that opens the video */
@@ -625,10 +791,11 @@ a.cell:focus-visible .link-icon {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  margin-top: var(--etch-space-1);
+  margin-top: var(--bloom-space-1);
   overflow: hidden;
-  background: var(--etch-cell-active);
-  box-shadow: inset 0 0 0 1px var(--etch-trace-faint);
+  border-radius: var(--bloom-radius-md);
+  background: var(--bloom-well);
+  transition: transform var(--bloom-duration) var(--bloom-ease), box-shadow var(--bloom-duration) var(--bloom-ease);
 }
 
 /* hqdefault is 4:3 with black bars on 16:9 videos; cover crops them away */
@@ -637,19 +804,9 @@ a.cell:focus-visible .link-icon {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity var(--etch-duration) linear;
 }
 
-.tweet-video:hover img {
-  opacity: 0.85;
-}
-
-.tweet-video:focus-visible {
-  outline: var(--etch-stroke-ring) solid var(--etch-focus);
-  outline-offset: var(--etch-stroke-ring);
-}
-
-/* Plated play button: square, the one metal on the card */
+/* Play button: a printed button, pink on its slipped blue plate */
 .tweet-video-play {
   position: absolute;
   top: 50%;
@@ -657,42 +814,40 @@ a.cell:focus-visible .link-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--etch-control-lg);
-  height: var(--etch-control-lg);
+  width: var(--bloom-control-lg);
+  height: var(--bloom-control-lg);
   transform: translate(-50%, -50%);
-  color: var(--etch-on-metal);
-  background: var(--etch-plate);
-  border: 1px solid var(--etch-metal-lo);
-  box-shadow: var(--etch-bevel);
+  border-radius: 50%;
+  color: var(--bloom-on-pink);
+  background: var(--bloom-pink);
+  box-shadow: var(--bloom-slip) var(--bloom-slip) 0 0 var(--bloom-blue);
   pointer-events: none;
 }
 
 .tweet-video-play svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
 }
 
 .tweet-link {
-  color: var(--etch-ink);
+  color: var(--bloom-blue);
   text-decoration: underline;
-  text-decoration-color: var(--etch-ink-faint);
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--etch-duration) linear;
+  text-underline-offset: var(--bloom-space-1);
 }
 
 .tweet-link:hover {
-  text-decoration-color: var(--etch-ink);
+  text-decoration-thickness: 2px;
 }
 
 .tweet-link:focus-visible {
-  outline: var(--etch-stroke-ring) solid var(--etch-focus);
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .tweet-empty {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--etch-ink-muted);
+  color: var(--bloom-ink-muted);
 }
 
 /* ── Lightbox ─────────────────────────────────────────── */
@@ -707,7 +862,7 @@ a.cell:focus-visible .link-icon {
   padding: 3vh 3vw;
   border: 0;
   background: transparent;
-  color: var(--etch-ink);
+  color: var(--bloom-ink);
   cursor: zoom-out;
   overflow: hidden;
 }
@@ -719,7 +874,7 @@ a.cell:focus-visible .link-icon {
 }
 
 .lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.94);
+  background: rgba(27, 25, 22, 0.94);
 }
 
 /* Fills the viewport box and letterboxes, so small photos are blown up too */
@@ -735,26 +890,6 @@ a.cell:focus-visible .link-icon {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));
   right: max(12px, env(safe-area-inset-right));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--etch-control-lg);
-  height: var(--etch-control-lg);
-  padding: 0;
-  color: var(--etch-ink);
-  background: var(--etch-cell);
-  border: 1px solid var(--etch-edge);
-  cursor: pointer;
-  transition: background-color var(--etch-duration) linear;
-}
-
-.lightbox-close:hover {
-  background: var(--etch-cell-hover);
-}
-
-.lightbox-close:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--etch-stroke-ring) var(--etch-void), 0 0 0 calc(2 * var(--etch-stroke-ring)) var(--etch-focus);
 }
 
 html.lightbox-open {
@@ -762,72 +897,101 @@ html.lightbox-open {
 }
 
 /* ── Playlists + YouTube channels ─────────────────────── */
-.cell--embed {
-  padding: 0;
+.embed {
+  overflow: hidden;
+  border-radius: var(--bloom-radius-md);
   line-height: 0;
+  background: var(--bloom-well);
 }
 
-.cell--embed iframe {
+.embed iframe {
   display: block;
   width: 100%;
   border: 0;
 }
 
-.channel-group {
+.youtube-logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
   color: var(--youtube-red);
-  padding-top: var(--etch-space-3);
-  padding-bottom: var(--etch-space-2);
 }
 
-.channel-links a.cell {
-  padding: var(--etch-space-3) var(--etch-space-4);
-  padding-right: calc(var(--etch-space-4) + var(--etch-icon) + var(--etch-space-2));
-  font-size: 15px;
-  line-height: 22px;
+.channel-sheet .bloom-sheet__body {
+  gap: var(--bloom-space-1);
+  padding: var(--bloom-space-6);
+}
+
+.channel-group {
+  padding: var(--bloom-space-4) var(--bloom-space-4) var(--bloom-space-1);
+  color: var(--youtube-red-text);
+}
+
+.channel-group:first-child {
+  padding-top: 0;
+}
+
+.channel-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row: hover is a highlighter pass; the arrow nudges right like a Sheet's marker */
+.channel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bloom-space-3);
+  min-height: var(--bloom-control-md);
+  padding: var(--bloom-space-2) var(--bloom-space-4);
+  border-radius: var(--bloom-radius-pill);
+  color: var(--bloom-ink);
+  font-size: 18px;
+  line-height: 24px;
   font-weight: 500;
-  color: var(--etch-ink);
+  text-decoration: none;
+  transition: background-color var(--bloom-duration) var(--bloom-ease);
 }
 
-.channel-links .cell-go {
-  top: 50%;
-  transform: translateY(-50%);
+.channel-link .bloom-icon {
+  color: var(--bloom-ink-muted);
+  transition: color var(--bloom-duration) var(--bloom-ease), transform var(--bloom-duration) var(--bloom-ease);
+}
+
+.channel-link:hover {
+  background: var(--bloom-yellow-tint);
+}
+
+.channel-link:hover .bloom-icon {
+  color: var(--bloom-ink);
+  transform: translateX(var(--bloom-space-1));
+}
+
+.channel-link:active {
+  background: var(--bloom-well);
+}
+
+.channel-link:focus-visible {
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
+  outline-offset: calc(-1 * var(--bloom-stroke-ring));
 }
 
 /* ── Electricity price card ───────────────────────────── */
-.col-price {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.col-price .span-2 {
-  grid-column: span 2;
-}
-
 .price-body {
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
 }
 
 .price-body[hidden] {
   display: none;
 }
 
-.price-now {
-  display: flex;
-  flex-direction: column;
-  gap: var(--etch-space-1);
-}
-
-.price-now-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--etch-space-2);
-}
-
-.price-unit {
-  font-family: var(--font-etch-mono);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--etch-ink-muted);
+.price-main .bloom-sheet__body {
+  gap: var(--bloom-space-6);
 }
 
 .price-when {
@@ -836,109 +1000,158 @@ html.lightbox-open {
 
 .price-controls {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--bloom-space-3) var(--bloom-space-4);
+}
+
+/* Choice: options in one rounded track; the chosen one is printed pink with an ink rim */
+.bloom-choice {
+  display: inline-flex;
   flex-direction: column;
-  gap: var(--etch-space-2);
-}
-
-/* Segmented plate: the metal shows through the seams; the chosen segment is plated */
-.price-seg {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--etch-stroke-seam);
-  margin: 0;
-  padding: var(--etch-stroke-seam);
+  gap: var(--bloom-space-2);
+  max-width: 100%;
   min-width: 0;
+  margin: 0;
+  padding: 0;
   border: 0;
-  background: var(--etch-metal);
-  box-shadow: var(--etch-bevel);
 }
 
-.price-seg label {
+.bloom-choice__track {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--bloom-stroke-edge);
+  max-width: 100%;
+  min-height: var(--bloom-control-md);
+  padding: var(--bloom-stroke-edge);
+  border: var(--bloom-stroke-edge) solid var(--bloom-edge);
+  border-radius: var(--bloom-radius-lg);
+  background: var(--bloom-sheet);
+}
+
+.bloom-choice__option {
   position: relative;
-  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bloom-space-1);
+  min-height: calc(var(--bloom-control-md) - 4 * var(--bloom-stroke-edge));
+  padding: var(--bloom-space-1) var(--bloom-space-4);
+  border-radius: var(--bloom-radius-pill);
+  color: var(--bloom-ink);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--bloom-duration) var(--bloom-ease);
 }
 
-.price-seg input {
+/* The native radio stays in place, invisible, for keyboard and screen readers */
+.bloom-choice__option input {
   position: absolute;
-  opacity: 0;
   inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
 
-.price-seg span {
+.bloom-choice__option .bloom-icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+.bloom-choice__option:hover:not(:has(input:checked)) {
+  background: var(--bloom-yellow-tint);
+}
+
+.bloom-choice__option:has(input:checked) {
+  background: var(--bloom-pink);
+  color: var(--bloom-on-pink);
+  box-shadow: inset 0 0 0 var(--bloom-stroke-edge) var(--bloom-ink);
+}
+
+.bloom-choice__option:has(input:checked) .bloom-icon {
+  display: inline-block;
+}
+
+.bloom-choice__option:has(input:focus-visible) {
+  z-index: 1;
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
+  outline-offset: var(--bloom-stroke-ring);
+}
+
+/* Field: the network company picker */
+.bloom-field {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(var(--etch-control-md) - 2 * var(--etch-stroke-seam));
-  padding: var(--etch-space-1) var(--etch-space-2);
-  text-align: center;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--etch-ink-muted);
-  background: var(--etch-cell);
-  overflow-wrap: anywhere;
-  transition: background-color var(--etch-duration) linear, color var(--etch-duration) linear;
+  flex-direction: column;
+  gap: var(--bloom-space-2);
+  min-width: 0;
+  flex: 1 1 220px;
 }
 
-.price-seg label:hover span {
-  background: var(--etch-cell-hover);
-  color: var(--etch-ink);
-}
-
-.price-seg input:checked + span {
-  background: var(--etch-plate);
-  color: var(--etch-on-metal);
-}
-
-.price-seg input:focus-visible + span {
-  outline: var(--etch-stroke-ring) solid var(--etch-focus);
-  outline-offset: calc(-1 * (var(--etch-stroke-ring) + var(--etch-space-1)));
-}
-
-.price-seg input:checked:focus-visible + span {
-  outline-color: var(--etch-on-metal);
-}
-
-.price-company[hidden] {
+.bloom-field[hidden] {
   display: none;
 }
 
-.price-company select {
-  width: 100%;
-  height: var(--etch-control-md);
-  padding: 0 var(--etch-space-3);
+.bloom-field__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--bloom-control-md);
+  border: var(--bloom-stroke-edge) solid var(--bloom-edge);
+  border-radius: var(--bloom-radius-md);
+  background: var(--bloom-sheet);
+  transition: border-color var(--bloom-duration) var(--bloom-ease);
+}
+
+.bloom-field__box:hover {
+  border-color: var(--bloom-ink-muted);
+}
+
+.bloom-field__box:focus-within {
+  border-color: var(--bloom-ink);
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
+  outline-offset: var(--bloom-stroke-ring);
+}
+
+.bloom-field__box select {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: stretch;
+  margin: 0;
+  padding: 0 calc(var(--bloom-space-4) + var(--bloom-icon) + var(--bloom-space-2)) 0 var(--bloom-space-4);
+  border: 0;
+  border-radius: var(--bloom-radius-md);
+  background: transparent;
+  color: var(--bloom-ink);
   font: inherit;
-  font-size: 13px;
-  color: var(--etch-ink);
-  color-scheme: dark;
-  background: var(--etch-cell);
-  border: 1px solid var(--etch-edge);
-  border-radius: 0;
-  transition: border-color var(--etch-duration) linear;
-}
-
-.price-company select:hover {
-  border-color: var(--etch-ink-muted);
-}
-
-.price-company select:focus-visible {
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
   outline: none;
-  border-color: var(--etch-ink);
-  box-shadow: 0 0 0 var(--etch-stroke-ring) var(--etch-void), 0 0 0 calc(2 * var(--etch-stroke-ring)) var(--etch-focus);
+  cursor: pointer;
 }
 
-/* The chart cell keeps the tooltip inside its own bounds */
-.cell--chart {
-  overflow: visible;
+.bloom-field__box option {
+  background: var(--bloom-sheet);
+  color: var(--bloom-ink);
 }
 
+.bloom-field__box .bloom-icon {
+  position: absolute;
+  right: var(--bloom-space-4);
+  color: var(--bloom-ink-muted);
+  pointer-events: none;
+}
+
+/* Chart: sized to its box in px, so its labels stay at text size */
 .price-chart {
   position: relative;
+  min-width: 0;
 }
 
 .price-svg {
@@ -948,23 +1161,24 @@ html.lightbox-open {
   overflow: visible;
   touch-action: pan-y;
   cursor: crosshair;
+  border-radius: var(--bloom-radius-sm);
 }
 
 .price-svg:focus-visible {
-  outline: var(--etch-stroke-ring) solid var(--etch-focus);
-  outline-offset: 4px;
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
+  outline-offset: var(--bloom-stroke-ring);
 }
 
 .price-grid {
-  stroke: var(--etch-trace-faint);
-  stroke-width: 1;
-  shape-rendering: crispEdges;
+  stroke: var(--bloom-well);
+  stroke-width: 2;
 }
 
 .price-axis-text {
-  fill: var(--etch-ink-muted);
-  font-family: var(--font-etch-mono);
-  font-size: 10px;
+  fill: var(--bloom-ink-muted);
+  font-family: var(--font-bloom-sans);
+  font-size: 13px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -979,35 +1193,43 @@ html.lightbox-open {
 
 .price-axis-day {
   text-anchor: start;
-  fill: var(--etch-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  fill: var(--bloom-ink);
+  font-weight: 700;
+}
+
+/* Pink ink under a blue line: the two overprint where they meet */
+.price-area {
+  fill: var(--bloom-pink);
+  fill-opacity: 0.3;
+  mix-blend-mode: var(--bloom-blend);
+  stroke: none;
 }
 
 .price-line {
   fill: none;
-  stroke: var(--etch-ink);
-  stroke-width: 1.5;
-  stroke-linejoin: miter;
-  stroke-linecap: square;
-}
-
-.price-area {
-  fill: var(--etch-ink);
-  fill-opacity: 0.08;
-  stroke: none;
+  stroke: var(--bloom-blue);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .price-cross {
-  stroke: var(--etch-ink-faint);
-  stroke-width: 1;
+  stroke: var(--bloom-ink-faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  stroke-linecap: round;
 }
 
-/* Square marker with a ring in the cell's colour */
+/* "Now": pink that means on, with its ink rim */
 .price-dot {
-  fill: var(--etch-ink);
-  stroke: var(--etch-cell);
+  fill: var(--bloom-pink);
+  stroke: var(--bloom-ink);
   stroke-width: 2;
+}
+
+.price-dot--hover {
+  fill: var(--bloom-blue);
+  stroke: var(--bloom-sheet);
 }
 
 .price-tooltip {
@@ -1015,12 +1237,13 @@ html.lightbox-open {
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: var(--etch-space-2) var(--etch-space-3);
+  gap: 2px;
+  padding: var(--bloom-space-2) var(--bloom-space-3);
   white-space: nowrap;
   pointer-events: none;
-  background: var(--etch-cell);
-  box-shadow: var(--etch-lift);
+  background: var(--bloom-yellow-tint);
+  border-radius: var(--bloom-radius-md);
+  box-shadow: var(--bloom-slip) var(--bloom-slip) 0 0 var(--bloom-blue);
   z-index: 5;
 }
 
@@ -1029,101 +1252,70 @@ html.lightbox-open {
 }
 
 .price-tooltip strong {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--etch-ink);
+  color: var(--bloom-ink);
 }
 
 .price-tooltip span {
-  font-size: 12px;
-  color: var(--etch-ink-muted);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--bloom-ink-muted);
 }
 
 .price-tooltip span[hidden] {
   display: none;
 }
 
-/* Low / high readouts */
-.price-extreme {
+/* Low / high */
+.price-extremes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bloom-space-6);
+}
+
+.price-notes {
   display: flex;
   flex-direction: column;
-  gap: var(--etch-space-1);
+  gap: var(--bloom-space-1);
+  color: var(--bloom-ink-muted);
 }
 
-.price-extreme-value {
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  font-variant-numeric: tabular-nums;
+.price-notes p[hidden] {
+  display: none;
 }
 
-.price-extreme-when {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--etch-ink-muted);
-}
-
-.price-note {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--etch-ink-muted);
-}
-
-.price-note + .price-note {
-  margin-top: var(--etch-space-1);
-}
-
-.price-table-view {
-  margin-top: var(--etch-space-3);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--etch-ink-muted);
-}
-
+/* Table view: the summary is a small default button */
 .price-table-view summary {
   display: inline-flex;
   align-items: center;
-  gap: var(--etch-space-1);
-  min-height: var(--etch-control-sm);
-  cursor: pointer;
+  gap: var(--bloom-space-2);
   list-style: none;
-  font-family: var(--font-etch-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--etch-ink-muted);
-  transition: color var(--etch-duration) linear;
 }
 
 .price-table-view summary::-webkit-details-marker {
   display: none;
 }
 
-.price-table-view summary::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(-45deg);
-  margin-right: 4px;
+.price-table-view summary .bloom-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--bloom-duration) var(--bloom-ease);
 }
 
-.price-table-view[open] summary::before {
-  transform: rotate(45deg);
+.price-table-view[open] summary .bloom-icon {
+  transform: rotate(180deg);
 }
 
-.price-table-view summary:hover {
-  color: var(--etch-ink);
-}
-
+/* Reaches a little into the sheet's padding, so five columns fit a phone */
 .price-table-wrap {
-  max-height: 200px;
+  max-height: 260px;
   overflow-y: auto;
-  margin-top: var(--etch-space-2);
+  margin: var(--bloom-space-3) calc(-1 * var(--bloom-space-2)) 0;
+  border-radius: var(--bloom-radius-md);
+  background: var(--bloom-paper);
 }
 
 .price-table-wrap table {
@@ -1134,21 +1326,41 @@ html.lightbox-open {
 
 .price-table-wrap th,
 .price-table-wrap td {
-  padding: 4px 0;
+  padding: var(--bloom-space-1);
   text-align: left;
-  border-bottom: 1px solid var(--etch-trace-faint);
+}
+
+.price-table-wrap th:first-child,
+.price-table-wrap td:first-child {
+  padding-left: var(--bloom-space-3);
+}
+
+.price-table-wrap th:last-child,
+.price-table-wrap td:last-child {
+  padding-right: var(--bloom-space-3);
 }
 
 .price-table-wrap th {
-  font-family: var(--font-etch-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  padding-top: var(--bloom-space-2);
+  padding-bottom: var(--bloom-space-2);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--bloom-ink-muted);
+  background: var(--bloom-paper);
 }
 
 .price-table-wrap td {
-  color: var(--etch-ink);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--bloom-ink);
+}
+
+/* No rules: alternate rows change stock */
+.price-table-wrap tbody tr:nth-child(odd) td {
+  background: var(--bloom-well);
 }
 
 .price-table-wrap th:last-child,
@@ -1158,32 +1370,41 @@ html.lightbox-open {
 
 /* ── Footer ───────────────────────────────────────────── */
 .footer {
-  margin-top: var(--etch-space-12);
-  color: var(--etch-ink-faint);
+  display: flex;
+  align-items: center;
+  gap: var(--bloom-space-2);
+  color: var(--bloom-ink-muted);
+}
+
+.footer .bloom-icon {
+  color: var(--bloom-ink);
 }
 
 /* ── Focus fallback ───────────────────────────────────── */
 :focus-visible {
-  outline: var(--etch-stroke-ring) solid var(--etch-focus);
-  outline-offset: 2px;
+  outline: var(--bloom-stroke-ring) solid var(--bloom-focus);
+  outline-offset: var(--bloom-stroke-ring);
 }
 
 /* ── Scrollbar ────────────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--etch-void);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--etch-trace-faint);
+  background: var(--bloom-edge);
+  border: 2px solid transparent;
+  border-radius: var(--bloom-radius-pill);
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--etch-metal-lo);
+  background-color: var(--bloom-ink-muted);
 }
 
 /* ── Responsive ───────────────────────────────────────── */
@@ -1198,51 +1419,23 @@ html.lightbox-open {
   }
 }
 
-/* Hero collapses to 6 columns; the engraved core moves to a strip at the end */
-@media (max-width: 840px) {
-  .page {
-    padding: var(--etch-space-8) var(--etch-space-6);
-  }
-
-  .die--hero {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-rows: none;
-    margin-bottom: var(--etch-space-8);
-  }
-
-  .hero-clock,
-  .hero-location {
-    grid-column: span 3;
-  }
-
-  .die--hero:has(> .hero-location[hidden]) > .hero-clock {
-    grid-column: 1 / -1;
-  }
-
-  .hero-links {
-    grid-column: span 6;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-flow: row;
-  }
-
-  .die--hero .cell--link {
-    min-height: 104px;
-  }
-
-  /* Odd number of links: the last one takes the whole row */
-  .hero-links > .cell--link:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
-    grid-column: span 2;
-  }
-
-  .hero-art {
-    grid-column: span 6;
-    grid-row: auto;
-    order: 1;
-    height: 120px;
+@media (max-width: 960px) {
+  :root {
+    --gutter: var(--bloom-space-8);
   }
 }
 
+/* One column; on phones Bloom's page gutters are bloom-space-6 */
 @media (max-width: 720px) {
+  :root {
+    --gutter: var(--bloom-space-6);
+  }
+
+  .page {
+    padding-top: var(--bloom-space-6);
+    gap: var(--bloom-space-12);
+  }
+
   .columns {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -1257,116 +1450,130 @@ html.lightbox-open {
       "price"
       "lists";
   }
+
+  .bloom-poster {
+    border-radius: var(--bloom-radius-lg);
+  }
 }
 
-/* Phones: 2-column hero, clock and location full width, links two per row */
 @media (max-width: 480px) {
-  .page {
-    padding: var(--etch-space-6) var(--etch-space-4);
+  .bloom-sheet__body {
+    padding: var(--bloom-space-6);
   }
 
-  .masthead {
-    margin-bottom: var(--etch-space-4);
+  .bloom-sheet--compact .bloom-sheet__body {
+    padding: var(--bloom-space-4);
   }
 
-  .die--hero {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: var(--etch-stroke-frame-thin);
-    margin-bottom: var(--etch-space-6);
+  .bloom-display {
+    font-size: 48px;
+    line-height: 52px;
   }
 
-  .die--hero .cell {
-    padding: var(--etch-space-4);
+  .bloom-title {
+    font-size: 30px;
+    line-height: 36px;
   }
 
-  .hero-clock,
-  .hero-location,
-  .hero-art {
-    grid-column: span 2;
+  .youtube-logo {
+    width: 30px;
+    height: 30px;
   }
 
-  .hero-links {
-    grid-column: span 2;
+  .price-extremes {
+    gap: var(--bloom-space-4);
   }
 
-  .die--hero .cell--link {
-    min-height: 96px;
-    padding-right: calc(var(--etch-space-4) + var(--etch-icon));
+  .price-extremes .bloom-title {
+    font-size: 28px;
+    line-height: 34px;
   }
 
-  .hero-art {
-    height: 96px;
-    padding: 0;
+  .channel-sheet .bloom-sheet__body {
+    padding: var(--bloom-space-4);
   }
 
-  .readout-value {
-    font-size: 32px;
-    line-height: 38px;
-  }
-
-  .columns {
-    gap: var(--etch-space-6);
+  .hero-links .bloom-button {
+    flex: 1 1 auto;
   }
 }
 
 /* Touch screens: every control at least 44px */
 @media (pointer: coarse) {
-  .price-seg span {
-    min-height: var(--etch-control-lg);
-  }
-
-  .price-company select {
-    height: var(--etch-control-lg);
-  }
-
-  .price-table-view summary {
-    min-height: var(--etch-control-lg);
+  .bloom-button--sm {
+    min-height: var(--bloom-control-md);
   }
 
   .location-info {
-    width: var(--etch-control-lg);
-    height: var(--etch-control-lg);
-    margin: -14px -10px;
+    width: var(--bloom-control-md);
+    height: var(--bloom-control-md);
+    margin: -12px -6px;
   }
 }
 
-/* Reduced motion: no transitions at all */
+/* Reduced motion: nothing moves; plates stay where they rest */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition: none !important;
   }
+
+  .bloom-button--print:hover,
+  .bloom-button--print:active {
+    transform: none;
+    box-shadow: var(--bloom-slip) var(--bloom-slip) 0 0 var(--bloom-blue);
+  }
+
+  .tweet-image-button:hover,
+  .tweet-video:hover {
+    transform: none;
+  }
+
+  .channel-link:hover .bloom-icon {
+    transform: none;
+  }
 }
 
-/* Windows High Contrast: the metal is gone, so redraw structure in system colours */
+/* Windows High Contrast: the inks are gone, so draw structure in system colours */
 @media (forced-colors: active) {
-  .die {
-    border: var(--etch-stroke-ring) solid CanvasText;
+  .bloom-print {
+    display: none;
   }
 
-  .cell {
-    border: 1px solid CanvasText;
+  .bloom-headline--pink {
+    text-shadow: none;
   }
 
-  a.cell:focus-visible {
-    outline-color: Highlight;
+  .bloom-sheet,
+  .bloom-poster,
+  .embed {
+    border: var(--bloom-stroke-edge) solid CanvasText;
   }
 
-  .marking {
-    background: none;
-    color: CanvasText;
-    -webkit-text-fill-color: CanvasText;
+  .bloom-button,
+  .bloom-field__box,
+  .bloom-choice__track {
+    border-color: ButtonText;
   }
 
-  .price-seg {
-    border: 1px solid CanvasText;
+  .bloom-button--print {
+    border: var(--bloom-stroke-edge) solid ButtonText;
+    box-shadow: none;
+    transform: none;
   }
 
-  .price-seg input:checked + span {
+  .bloom-choice__option:has(input:checked) {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+
+  .bloom-button:focus-visible,
+  .bloom-choice__option:has(input:focus-visible),
+  .bloom-field__box:focus-within,
+  .channel-link:focus-visible {
+    outline-color: Highlight;
   }
 
   .price-line,
@@ -1377,5 +1584,18 @@ html.lightbox-open {
   .price-area,
   .price-dot {
     fill: CanvasText;
+  }
+}
+
+/* Printing on paper: keep the inks */
+@media print {
+  body,
+  .bloom-poster,
+  .bloom-sheet,
+  .bloom-print,
+  .bloom-button,
+  .bloom-choice__option {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
