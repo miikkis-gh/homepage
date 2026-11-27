@@ -3,43 +3,56 @@
 Static site (no build step, no dependencies) — plain `index.html` + `styles.css`.
 Deployed via GitHub Pages to miikkis.fi (see `CNAME`).
 
-## Design system: Bloom
-The look follows the owner's **Bloom** design system (a claude.ai Design System artifact:
-https://claude.ai/artifact/C9obqZcj8QQWZXothq26EN — its `project/README.md` is the brand book).
-It replaced Etch (https://claude.ai/artifact/16p7erD6h3dQ3uGAmwy7GF) on 2026-11-27; Bloom's own
-README says not to mix the two on one page.
-Bloom ships React components; this site does not use them. Instead `styles.css` re-implements
-them in plain CSS on Bloom's token values (`--bloom-*` on `:root`, copied from its `tokens.json`)
-and keeps the bundle's class names (`bloom-poster`, `bloom-sheet`, `bloom-button`, `bloom-figure`,
-`bloom-choice`, `bloom-field`, `bloom-print`, type classes like `bloom-title`/`bloom-label`).
+## Design system: Yulebloom
+The look follows the owner's **Yulebloom** design system — "Bloom at Christmas" (a claude.ai Design
+System artifact: https://claude.ai/artifact/AwFJNYBoyzanSPKBbx1VW2 — its `project/README.md` is the
+brand book). It replaced **Bloom** (https://claude.ai/artifact/C9obqZcj8QQWZXothq26EN) on
+2026-11-27, which had replaced Etch (https://claude.ai/artifact/16p7erD6h3dQ3uGAmwy7GF) earlier the
+same day. Yulebloom's README says it is for December and Bloom for the rest of the year, and not
+to mix Yulebloom, Bloom or Etch on one page. About two thirds of it is Bloom unchanged (paper, pink,
+blue, type, spacing, corners, components); the Christmas third is: `yb-gold` in place of Bloom's
+yellow, `yb-spruce` in place of teal, a spruce plate (`--yb-plate`) instead of the blue one, snow
+(`--yb-snow`) over the poster's Print, the `poinsettia` and `spruce` motifs, and a gift-tag
+Sticker (`yb-sticker--tag`). To switch back to Bloom later, start from the parent of the commit
+"Switch the theme from Bloom to Yulebloom" (the Bloom `styles.css`/`index.html`).
+Yulebloom ships React components; this site does not use them. Instead `styles.css` re-implements
+them in plain CSS on Yulebloom's token values (`--yb-*` on `:root`, copied from its `tokens.json`)
+and keeps the bundle's class names (`yb-poster`, `yb-sheet`, `yb-button`, `yb-figure`,
+`yb-choice`, `yb-field`, `yb-print`, `yb-sticker`, type classes like `yb-title`/`yb-label`).
 `index.html` carries a vanilla-JS port of its Print drawer (`Print`, fills every `[data-print]` box:
-`blob`, `arch`, `halftone`, `burst`, `wave`, `dots`; optional `data-inks="pink blue"`, `data-seed`).
-- **Themes:** Light (ink on warm paper) by default; Dark (black stock, inks screen instead of
-  multiply via `--bloom-blend`) under `@media (prefers-color-scheme: dark)` — follows the visitor's
-  system, no toggle. Both `theme-color` metas match `--bloom-paper`.
+`blob`, `arch`, `halftone`, `burst`, `wave`, `dots`, `poinsettia`, `spruce`; optional
+`data-inks="pink blue"` (inks: pink, gold, spruce, blue; Bloom's yellow/teal are aliases),
+`data-seed`, and `data-snow` to lay snow over it last). Snow goes in one area per view: the poster.
+- **Themes:** Light (ink on warm paper) by default; Dark (black stock — a December night — inks
+  screen instead of multiply via `--yb-blend`, snow in warm white ink) under
+  `@media (prefers-color-scheme: dark)` — follows the visitor's system, no toggle. Both
+  `theme-color` metas match `--yb-paper`.
 Rules that matter when adding things:
-- Layout is a poster: one `.bloom-poster` hero (clock, link buttons; a Print bleeding off
-  the edge), then columns (`.col`) of `.bloom-sheet`s on paper — no borders, no rules, no cards in
-  cards; a change of stock (`bloom-ground--sheet|pink|yellow|teal|blue`) is the boundary.
-  `.bloom-sheet--art` + a `[data-print]` is pure decoration (never text on a Print); `.col-art`
-  at the foot of the price column stretches to meet the playlists column.
-- Round everything (`--bloom-radius-*`), sentence case always (no uppercase labels), words in
-  `--bloom-ink`; `--bloom-blue` is the only ink used as text (links). Pink in a control means "on"
-  and gets an ink rim. Depth is a slipped blue plate (`--bloom-slip`), never a shadow.
+- Layout is a poster: one `.yb-poster` hero on the spruce tint (clock, link buttons; a snowy
+  pink-and-gold `poinsettia` Print bleeding off the edge — Yulebloom's default poster), then
+  columns (`.col`) of `.yb-sheet`s on paper — no borders, no rules, no cards in cards; a change of
+  stock (`yb-ground--sheet|pink|gold|spruce|blue`) is the boundary.
+  `.yb-sheet--art` + a `[data-print]` is pure decoration (never text on a Print); `.col-art`
+  at the foot of the price column (a `spruce` stand of trees) stretches to meet the playlists column.
+- Round everything (`--yb-radius-*`), sentence case always (no uppercase labels), words in
+  `--yb-ink`; `--yb-blue` is the only ink used as text (links). Pink in a control means "on"
+  and gets an ink rim. Depth is a slipped spruce plate (`--yb-plate`, offset `--yb-slip`), never
+  a shadow. Hover is a highlighter pass in `--yb-gold-tint`. Gold is flat (no shine/gradient), and
+  there is no red ink: Christmas red is pink over gold where they overprint.
   One printed (pink) button per view — it's the Spotify link.
   **Owner-approved exception:** the Videot section's `.channel-group` labels use YouTube red (not a
-  Bloom token), as `--youtube-red-text` (a darker / lighter red per theme so the small text holds
+  Yulebloom token), as `--youtube-red-text` (a darker / lighter red per theme so the small text holds
   4.5:1). Its heading has no logo (removed 2026-11-27 at the owner's request).
 - The Spotify embeds no longer pass `theme=0` (the black player), so each takes its cover art's
   colour, like a printed picture on its own sheet. The Apple Music embeds pass `?theme=auto`, so
   they follow the visitor's light/dark setting (without it they're always white).
 - **No visible page title** (owner's choice, 2026-11-27): the poster opens with the clock. The
   `<h1>miikkis.fi</h1>` stays in the poster as `.visually-hidden`, so screen readers still get a
-  page heading. Bloom's Headline component (`bloom-headline-*`) is unused.
-- Labels are `.bloom-label` (Figtree 15px bold). Big type is Fraunces (`bloom-display`,
-  `bloom-title`, `bloom-heading`) with its SOFT/WONK axes.
+  page heading. The Headline component (`yb-headline-*`) is unused.
+- Labels are `.yb-label` (Figtree 15px bold). Big type is Fraunces (`yb-display`,
+  `yb-title`, `yb-heading`) with its SOFT/WONK axes.
 - Fonts: `fonts/Fraunces-Variable.woff2` and `fonts/Figtree-Variable.woff2` (self-hosted, OFL;
-  licence texts next to them), both copied from the Bloom artifact.
+  licence texts next to them), copied from the Bloom artifact — byte-identical to Yulebloom's.
 
 **Workflow:** commit and push changes straight to `main` — no feature branches or PRs
 (owner's preference). Every push to `main` deploys live, so test locally first.
@@ -56,7 +69,7 @@ switches `.columns` to a two-column price | playlists grid (via `:has()` in `sty
 skips the CSV fetch. Remove `hidden` to bring it back — nothing else needs changing.
 
 `#tweet-feed` (in `.col-updates`) renders a live post feed, not static content; each post is a
-compact `.bloom-sheet` (`.tweet-card`), headed by its date (no author line — the poster names the page). Source is a published
+compact `.yb-sheet` (`.tweet-card`), headed by its date (no author line — the poster names the page). Source is a published
 Google Sheet (CSV), URL hardcoded in `index.html` as `UPDATES_CSV_URL`. Columns:
 `date`, `text`, `image` (optional) — header row is optional (parser auto-detects it;
 without one, columns are assumed to be in that order), dates accept either
@@ -112,15 +125,16 @@ is unofficial/undocumented — if a card image ever breaks, just re-copy the lin
 **Location currently disabled** (2026-10-28): the `.hero-location` figure carries `hidden`, which hides
 it and skips the CSV fetch. Remove `hidden` to bring it back — nothing else needs changing.
 
-The poster (`.bloom-poster`, top of the page) shows three live readouts: the week sticker at its
-top, then the clock and location (`.bloom-figure`s in `.hero-readouts`) above the link buttons:
+The poster (`.yb-poster`, top of the page) shows three live readouts: the week sticker at its
+top, then the clock and location (`.yb-figure`s in `.hero-readouts`) above the link buttons:
 - **Clock** (`#clock-time` + `#clock-date`): ticks every second via `Intl.DateTimeFormat` with
   `timeZone: 'Europe/Helsinki'` — always Helsinki time regardless of visitor's
   own timezone. Gotcha: this Fraunces build has no tabular figures (no `tnum`; "1" is ~30%
   narrower than "0"), so `tabular-nums` does nothing and the clock's width changes almost
   every second. Don't put anything after it on the same row — it would shift with every tick
   (why the week moved to its own sticker).
-- **Week** (`.hero-week`, a tilted Bloom Sticker at the poster's top-left: "Viikko 48 · 23.–29.11.";
+- **Week** (`.hero-week`, a tilted gift-tag Sticker (`yb-sticker--neutral yb-sticker--tag yb-sticker--tilt`; neutral
+  because a good Sticker would vanish on the spruce poster) at the poster's top-left: "Viikko 48 · 23.–29.11.";
   `#week-number` + `#week-range`): the ISO 8601 week
   (Monday start; week 1 holds the year's first Thursday — the Finnish convention) of today's
   Helsinki date, with that week's Monday–Sunday as the caption ("23.–29.11.", "30.11.–6.12.").
@@ -179,9 +193,9 @@ Tomorrow's prices appear once published (usually early afternoon), so the chart 
   wash; "now" is a pink dot with an ink rim. Hover/touch shows a crosshair +
   tooltip; the SVG is focusable and Left/Right arrows step through slots. A
   "Table view" `<details>` lists every slot, so nothing depends on hover.
-- The Pörssi / Kokonaishinta switch is a Bloom Choice built on native radios
-  (`.bloom-choice__option:has(input:checked)` prints it pink); the company picker is a native
-  `<select>` in a Bloom Field box.
+- The Pörssi / Kokonaishinta switch is a Yulebloom Choice built on native radios
+  (`.yb-choice__option:has(input:checked)` prints it pink); the company picker is a native
+  `<select>` in a Yulebloom Field box.
 - All times are formatted in `Europe/Helsinki`, like the clock.
 - Other Finnish price APIs (porssisahko.net, sahkohinta-api.fi) have no CORS headers, so
   they can't be called from the browser; spot-hinta.fi has no history endpoint.
@@ -217,14 +231,14 @@ Service logos (Spotify/Suno links in `index.html`) are sourced from
 the Simple Icons project (`cdn.jsdelivr.net/npm/simple-icons/icons/<name>.svg`) for
 accurate paths — don't hand-draw new ones if adding more services. The W Social link's "W" is hand-drawn (Simple Icons has
 no W Social logo) after the shape of wsocial.eu's own icon. They're drawn in `currentColor`
-(ink on the buttons), not their brand colours. UI icons (arrows, check, chevron, close, info, flower) are Bloom's own glyphs,
+(ink on the buttons), not their brand colours. UI icons (arrows, check, chevron, close, info, flower) are Yulebloom's (= Bloom's) own glyphs,
 as `<symbol>`s (`#i-…`) at the top of `<body>`.
 
 ## Disabled hero links
-Suno and Notes are **currently disabled** (2026-10-25): their `<a class="bloom-button …">` carry
+Suno and Notes are **currently disabled** (2026-10-25): their `<a class="yb-button …">` carry
 `hidden`. Remove `hidden` to restore them — no CSS change needed: `.hero-links` is a wrapping row
 of pill buttons in the poster (on phones each grows to fill its row). Spotify is the one printed
-(pink) button; the rest are `bloom-button--default`.
+(pink) button; the rest are `yb-button--default`.
 
 ## Notes link
 The last link cell ("Notes") points to the Finnish-language notes site at `https://i.miikkis.fi` —
@@ -233,7 +247,7 @@ Nothing from it lives in this repo. Its icon is the handbook's own logo
 (MkDocs Material's default `material/library`), so the two match.
 
 ## Playlists
-"Soittolistat" (top of `.col-lists`): a Spotify / Apple Music switch (a Bloom Choice on native
+"Soittolistat" (top of `.col-lists`): a Spotify / Apple Music switch (a Yulebloom Choice on native
 radios, `name="playlist-service"`, like the price card's) above two `.playlist-set`s, one per service
 (`data-service="spotify|apple"`); only the chosen set is shown. Default Spotify; the choice persists in
 `localStorage` (`playlistService`, via the shared `loadPref`/`savePref`). The switch carries

@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="https://miikkis.fi/preview-image.png">
 </head>
 <body>
-    <!-- Bloom icons (24px grid, 2px round-capped lines; closed shapes printed solid) -->
+    <!-- Yulebloom icons (Bloom's; 24px grid, 2px round-capped lines; closed shapes printed solid) -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
         <symbol id="i-arrow-right" viewBox="0 0 24 24">
             <path d="M4.5 12h14.5M13.5 6.5L19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -60,76 +60,76 @@
 
     <main class="page">
         <!-- Poster: the clock (and location), the links; a Print bleeds off the right edge -->
-        <header class="bloom-poster bloom-ground--yellow" lang="fi">
+        <header class="yb-poster yb-ground--spruce" lang="fi">
             <!-- No visible title; screen readers still get the page's heading -->
             <h1 class="visually-hidden" lang="en">miikkis.fi</h1>
-            <div class="bloom-poster__inner">
-                <div class="bloom-poster__body">
-                    <!-- Week: a sticker at the poster's top, clear of the clock (whose width changes every second) -->
-                    <p class="bloom-sticker bloom-sticker--neutral bloom-sticker--tilt bloom-label hero-week">
-                        <span class="bloom-sticker__dot" aria-hidden="true"></span>
-                        <span class="bloom-sticker__word">Viikko <span id="week-number"></span> · <span id="week-range"></span></span>
+            <div class="yb-poster__inner">
+                <div class="yb-poster__body">
+                    <!-- Week: a gift-tag sticker at the poster's top, clear of the clock (whose width changes every second) -->
+                    <p class="yb-sticker yb-sticker--neutral yb-sticker--tag yb-sticker--tilt yb-label hero-week">
+                        <span class="yb-sticker__dot" aria-hidden="true"></span>
+                        <span class="yb-sticker__word">Viikko <span id="week-number"></span> · <span id="week-range"></span></span>
                     </p>
 
                     <div class="hero-readouts">
-                        <div class="bloom-figure hero-clock">
-                            <p class="bloom-figure__label bloom-label">Helsinki</p>
-                            <p class="bloom-figure__value bloom-display" id="clock-time"></p>
-                            <p class="bloom-figure__caption bloom-body-sm" id="clock-date"></p>
+                        <div class="yb-figure hero-clock">
+                            <p class="yb-figure__label yb-label">Helsinki</p>
+                            <p class="yb-figure__value yb-display" id="clock-time"></p>
+                            <p class="yb-figure__caption yb-body-sm" id="clock-date"></p>
                         </div>
 
                         <!-- Location disabled: remove `hidden` to bring it back (CSS and script follow it) -->
-                        <div class="bloom-figure hero-location" id="location-cell" hidden>
-                            <div class="bloom-figure__body" id="location" hidden>
-                                <p class="bloom-figure__label bloom-label figure-label">
+                        <div class="yb-figure hero-location" id="location-cell" hidden>
+                            <div class="yb-figure__body" id="location" hidden>
+                                <p class="yb-figure__label yb-label figure-label">
                                     Sijainti
                                     <button type="button" class="location-info" id="location-info" aria-label="Tietoa sijainnista">
-                                        <svg class="bloom-icon" aria-hidden="true"><use href="#i-info"/></svg>
+                                        <svg class="yb-icon" aria-hidden="true"><use href="#i-info"/></svg>
                                         <span class="location-tooltip" role="tooltip">Viimeisin saapuminen, päivittyy automaattisesti</span>
                                     </button>
                                 </p>
-                                <p class="bloom-figure__value bloom-title readout-place" id="location-text"></p>
-                                <p class="bloom-figure__caption bloom-body-sm" id="location-date"></p>
+                                <p class="yb-figure__value yb-title readout-place" id="location-text"></p>
+                                <p class="yb-figure__caption yb-body-sm" id="location-date"></p>
                             </div>
                         </div>
                     </div>
 
                     <nav class="hero-links" aria-label="Social links" lang="en">
-                        <a href="https://open.spotify.com/user/real_grened" class="bloom-button bloom-button--print bloom-button--lg bloom-control" target="_blank" rel="noopener noreferrer">
-                            <svg class="bloom-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <a href="https://open.spotify.com/user/real_grened" class="yb-button yb-button--print yb-button--lg yb-control" target="_blank" rel="noopener noreferrer">
+                            <svg class="yb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
                             </svg>
                             <span>Spotify</span>
-                            <svg class="bloom-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                            <svg class="yb-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
                         </a>
 
-                        <a href="https://suno.com/@miikkis" class="bloom-button bloom-button--default bloom-button--lg bloom-control" target="_blank" rel="noopener noreferrer" hidden>
-                            <svg class="bloom-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <a href="https://suno.com/@miikkis" class="yb-button yb-button--default yb-button--lg yb-control" target="_blank" rel="noopener noreferrer" hidden>
+                            <svg class="yb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M16.5 0C20.642 0 24 5.373 24 12h-9c0 6.627-3.358 12-7.5 12C3.358 24 0 18.627 0 12h9c0-6.627 3.358-12 7.5-12Z"/>
                             </svg>
                             <span>Suno</span>
-                            <svg class="bloom-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                            <svg class="yb-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
                         </a>
 
-                        <a href="https://wsocial.eu/profile/miikkis.wsocial.eu" class="bloom-button bloom-button--default bloom-button--lg bloom-control" target="_blank" rel="noopener noreferrer">
-                            <svg class="bloom-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <a href="https://wsocial.eu/profile/miikkis.wsocial.eu" class="yb-button yb-button--default yb-button--lg yb-control" target="_blank" rel="noopener noreferrer">
+                            <svg class="yb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M1.5 6h4.2l3.6 9.6 1.9-4.9-1.4-3.7h3.9l3 7.9L20.2 3h3.3L16.4 21h-3.3l-1.8-4.8L9.4 21H6.1z"/>
                             </svg>
                             <span>W Social</span>
-                            <svg class="bloom-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                            <svg class="yb-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
                         </a>
 
-                        <a href="https://i.miikkis.fi/" class="bloom-button bloom-button--default bloom-button--lg bloom-control" target="_blank" rel="noopener noreferrer" hidden>
-                            <svg class="bloom-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <a href="https://i.miikkis.fi/" class="yb-button yb-button--default yb-button--lg yb-control" target="_blank" rel="noopener noreferrer" hidden>
+                            <svg class="yb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/>
                             </svg>
                             <span>Notes</span>
-                            <svg class="bloom-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                            <svg class="yb-icon button-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
                         </a>
                     </nav>
                 </div>
-                <div class="bloom-poster__art" aria-hidden="true">
-                    <div class="bloom-print" data-print="burst" data-seed="4"></div>
+                <div class="yb-poster__art" aria-hidden="true">
+                    <div class="yb-print" data-print="poinsettia" data-seed="4" data-snow></div>
                 </div>
             </div>
         </header>
@@ -137,55 +137,55 @@
         <div class="columns">
         <!-- Updates feed disabled: remove `hidden` to bring it back (CSS and script follow it) -->
         <section class="col col-updates" aria-labelledby="updates-title" lang="fi" hidden>
-            <h2 class="bloom-title col-title" id="updates-title">Päivitykset</h2>
+            <h2 class="yb-title col-title" id="updates-title">Päivitykset</h2>
             <div id="tweet-feed" class="tweet-feed" aria-live="polite">
-                <div class="bloom-sheet bloom-sheet--compact bloom-ground--sheet">
-                    <p class="bloom-sheet__body tweet-empty">Ladataan…</p>
+                <div class="yb-sheet yb-sheet--compact yb-ground--sheet">
+                    <p class="yb-sheet__body tweet-empty">Ladataan…</p>
                 </div>
             </div>
-            <div class="bloom-sheet bloom-sheet--art bloom-ground--sheet" aria-hidden="true">
-                <div class="bloom-print" data-print="wave"></div>
+            <div class="yb-sheet yb-sheet--art yb-ground--sheet" aria-hidden="true">
+                <div class="yb-print" data-print="wave"></div>
             </div>
         </section>
 
         <section class="col col-price" aria-labelledby="price-title" lang="fi">
-            <h2 class="bloom-title col-title" id="price-title">Pörssisähkö</h2>
-            <div class="bloom-sheet bloom-ground--sheet" id="price-status-cell">
-                <p class="bloom-sheet__body tweet-empty" id="price-status">Ladataan…</p>
+            <h2 class="yb-title col-title" id="price-title">Pörssisähkö</h2>
+            <div class="yb-sheet yb-ground--sheet" id="price-status-cell">
+                <p class="yb-sheet__body tweet-empty" id="price-status">Ladataan…</p>
             </div>
             <div class="price-body" id="price-body" hidden>
-                <div class="bloom-sheet bloom-ground--sheet price-main">
-                    <div class="bloom-sheet__body">
-                        <div class="bloom-figure">
-                            <p class="bloom-figure__label bloom-label price-when" id="price-when"></p>
-                            <p class="bloom-figure__line">
-                                <span class="bloom-figure__value bloom-display" id="price-value"></span>
-                                <span class="bloom-figure__unit bloom-lead">c/kWh</span>
+                <div class="yb-sheet yb-ground--sheet price-main">
+                    <div class="yb-sheet__body">
+                        <div class="yb-figure">
+                            <p class="yb-figure__label yb-label price-when" id="price-when"></p>
+                            <p class="yb-figure__line">
+                                <span class="yb-figure__value yb-display" id="price-value"></span>
+                                <span class="yb-figure__unit yb-lead">c/kWh</span>
                             </p>
                         </div>
                         <div class="price-controls">
-                            <fieldset class="bloom-choice">
+                            <fieldset class="yb-choice">
                                 <legend class="visually-hidden">Hintanäkymä</legend>
-                                <div class="bloom-choice__track">
-                                    <label class="bloom-choice__option bloom-control"><input type="radio" name="price-mode" value="spot" checked><svg class="bloom-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Pörssi</span></label>
-                                    <label class="bloom-choice__option bloom-control"><input type="radio" name="price-mode" value="allin"><svg class="bloom-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Kokonaishinta</span></label>
+                                <div class="yb-choice__track">
+                                    <label class="yb-choice__option yb-control"><input type="radio" name="price-mode" value="spot" checked><svg class="yb-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Pörssi</span></label>
+                                    <label class="yb-choice__option yb-control"><input type="radio" name="price-mode" value="allin"><svg class="yb-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Kokonaishinta</span></label>
                                 </div>
                             </fieldset>
-                            <div class="bloom-field" id="price-company-wrap" hidden>
-                                <label class="bloom-label" for="price-company">Verkkoyhtiö</label>
-                                <div class="bloom-field__box">
+                            <div class="yb-field" id="price-company-wrap" hidden>
+                                <label class="yb-label" for="price-company">Verkkoyhtiö</label>
+                                <div class="yb-field__box">
                                     <select id="price-company"></select>
-                                    <svg class="bloom-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                                    <svg class="yb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                                 </div>
                             </div>
                         </div>
                         <div class="price-chart" id="price-chart"></div>
-                        <div class="price-notes bloom-body-sm">
+                        <div class="price-notes yb-body-sm">
                             <p id="price-note"></p>
                             <p id="price-basic" hidden></p>
                         </div>
                         <details class="price-table-view">
-                            <summary class="bloom-button bloom-button--default bloom-button--sm bloom-control">Taulukkonäkymä<svg class="bloom-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                            <summary class="yb-button yb-button--default yb-button--sm yb-control">Taulukkonäkymä<svg class="yb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
                             <div class="price-table-wrap">
                                 <table id="price-table">
                                     <thead><tr id="price-table-head"></tr></thead>
@@ -196,36 +196,36 @@
                     </div>
                 </div>
                 <div class="price-extremes">
-                    <div class="bloom-sheet bloom-sheet--compact bloom-ground--teal">
-                        <div class="bloom-sheet__body bloom-figure">
-                            <p class="bloom-figure__label bloom-label">Halvin</p>
-                            <p class="bloom-figure__value bloom-title" id="price-low"></p>
-                            <p class="bloom-figure__caption bloom-body-sm" id="price-low-when"></p>
+                    <div class="yb-sheet yb-sheet--compact yb-ground--spruce">
+                        <div class="yb-sheet__body yb-figure">
+                            <p class="yb-figure__label yb-label">Halvin</p>
+                            <p class="yb-figure__value yb-title" id="price-low"></p>
+                            <p class="yb-figure__caption yb-body-sm" id="price-low-when"></p>
                         </div>
                     </div>
-                    <div class="bloom-sheet bloom-sheet--compact bloom-ground--pink">
-                        <div class="bloom-sheet__body bloom-figure">
-                            <p class="bloom-figure__label bloom-label">Kallein</p>
-                            <p class="bloom-figure__value bloom-title" id="price-high"></p>
-                            <p class="bloom-figure__caption bloom-body-sm" id="price-high-when"></p>
+                    <div class="yb-sheet yb-sheet--compact yb-ground--pink">
+                        <div class="yb-sheet__body yb-figure">
+                            <p class="yb-figure__label yb-label">Kallein</p>
+                            <p class="yb-figure__value yb-title" id="price-high"></p>
+                            <p class="yb-figure__caption yb-body-sm" id="price-high-when"></p>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- Pure print at the foot of the column; it stretches to meet the playlists column -->
-            <div class="bloom-sheet bloom-sheet--art bloom-ground--sheet col-art" aria-hidden="true">
-                <div class="bloom-print" data-print="dots" data-seed="3"></div>
+            <!-- Pure print at the foot of the column (a stand of spruce); it stretches to meet the playlists column -->
+            <div class="yb-sheet yb-sheet--art yb-ground--sheet col-art" aria-hidden="true">
+                <div class="yb-print" data-print="spruce" data-seed="3"></div>
             </div>
         </section>
 
         <aside class="col col-lists" aria-label="Playlists and YouTube channels">
-            <h2 class="bloom-title col-title" lang="fi">Soittolistat</h2>
+            <h2 class="yb-title col-title" lang="fi">Soittolistat</h2>
             <!-- Shown by the script (without JS only the Spotify set is there) -->
-            <fieldset class="bloom-choice playlist-choice" id="playlist-choice" hidden>
+            <fieldset class="yb-choice playlist-choice" id="playlist-choice" hidden>
                 <legend class="visually-hidden" lang="fi">Musiikkipalvelu</legend>
-                <div class="bloom-choice__track">
-                    <label class="bloom-choice__option bloom-control"><input type="radio" name="playlist-service" value="spotify" checked><svg class="bloom-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Spotify</span></label>
-                    <label class="bloom-choice__option bloom-control"><input type="radio" name="playlist-service" value="apple"><svg class="bloom-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Apple Music</span></label>
+                <div class="yb-choice__track">
+                    <label class="yb-choice__option yb-control"><input type="radio" name="playlist-service" value="spotify" checked><svg class="yb-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Spotify</span></label>
+                    <label class="yb-choice__option yb-control"><input type="radio" name="playlist-service" value="apple"><svg class="yb-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Apple Music</span></label>
                 </div>
             </fieldset>
             <div class="playlist-set" data-service="spotify">
@@ -246,32 +246,32 @@
                 </div>
             </div>
 
-            <h2 class="bloom-title col-title col-title--next" lang="fi">Videot</h2>
-            <nav class="bloom-sheet bloom-ground--blue channel-sheet" aria-label="YouTube channels I watch">
-                <div class="bloom-sheet__body">
-                    <h3 class="bloom-label channel-group" lang="fi">Uutiset ja politiikka</h3>
+            <h2 class="yb-title col-title col-title--next" lang="fi">Videot</h2>
+            <nav class="yb-sheet yb-ground--blue channel-sheet" aria-label="YouTube channels I watch">
+                <div class="yb-sheet__body">
+                    <h3 class="yb-label channel-group" lang="fi">Uutiset ja politiikka</h3>
                     <ul class="channel-list">
-                        <li><a href="https://www.youtube.com/@SecularTalk" class="channel-link" target="_blank" rel="noopener noreferrer">Secular Talk<svg class="bloom-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-                        <li><a href="https://www.youtube.com/@JakeBroe" class="channel-link" target="_blank" rel="noopener noreferrer">Jake Broe<svg class="bloom-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-                        <li><a href="https://www.youtube.com/@realchris" class="channel-link" target="_blank" rel="noopener noreferrer">Chris Norlund<svg class="bloom-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+                        <li><a href="https://www.youtube.com/@SecularTalk" class="channel-link" target="_blank" rel="noopener noreferrer">Secular Talk<svg class="yb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+                        <li><a href="https://www.youtube.com/@JakeBroe" class="channel-link" target="_blank" rel="noopener noreferrer">Jake Broe<svg class="yb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+                        <li><a href="https://www.youtube.com/@realchris" class="channel-link" target="_blank" rel="noopener noreferrer">Chris Norlund<svg class="yb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
                     </ul>
-                    <h3 class="bloom-label channel-group" lang="fi">Tutkiva journalismi</h3>
+                    <h3 class="yb-label channel-group" lang="fi">Tutkiva journalismi</h3>
                     <ul class="channel-list">
-                        <li><a href="https://www.youtube.com/@Coffeezilla" class="channel-link" target="_blank" rel="noopener noreferrer">Coffeezilla<svg class="bloom-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-                        <li><a href="https://www.youtube.com/@GamersNexus" class="channel-link" target="_blank" rel="noopener noreferrer">Gamers Nexus<svg class="bloom-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+                        <li><a href="https://www.youtube.com/@Coffeezilla" class="channel-link" target="_blank" rel="noopener noreferrer">Coffeezilla<svg class="yb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+                        <li><a href="https://www.youtube.com/@GamersNexus" class="channel-link" target="_blank" rel="noopener noreferrer">Gamers Nexus<svg class="yb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
                     </ul>
-                    <h3 class="bloom-label channel-group" lang="fi">Tiede ja koulutus</h3>
+                    <h3 class="yb-label channel-group" lang="fi">Tiede ja koulutus</h3>
                     <ul class="channel-list">
-                        <li><a href="https://www.youtube.com/@ProfessorDaveExplains" class="channel-link" target="_blank" rel="noopener noreferrer">Professor Dave Explains<svg class="bloom-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-                        <li><a href="https://www.youtube.com/@RealLifeLore" class="channel-link" target="_blank" rel="noopener noreferrer">RealLifeLore<svg class="bloom-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+                        <li><a href="https://www.youtube.com/@ProfessorDaveExplains" class="channel-link" target="_blank" rel="noopener noreferrer">Professor Dave Explains<svg class="yb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+                        <li><a href="https://www.youtube.com/@RealLifeLore" class="channel-link" target="_blank" rel="noopener noreferrer">RealLifeLore<svg class="yb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
                     </ul>
                 </div>
             </nav>
         </aside>
         </div>
 
-        <footer class="footer bloom-body-sm">
-            <svg class="bloom-icon" aria-hidden="true"><use href="#i-flower"/></svg>
+        <footer class="footer yb-body-sm">
+            <svg class="yb-icon" aria-hidden="true"><use href="#i-flower"/></svg>
             <p>&copy; 2026 miikkis</p>
         </footer>
     </main>
@@ -279,17 +279,19 @@
     <!-- Image lightbox for Updates photos (native <dialog>: focus trap, Esc, backdrop) -->
     <dialog class="lightbox" id="lightbox" aria-label="Suurennettu kuva">
         <img class="lightbox-image" id="lightbox-image" alt="">
-        <button type="button" class="bloom-button bloom-button--default bloom-button--icon bloom-button--lg lightbox-close" id="lightbox-close" aria-label="Sulje">
-            <svg class="bloom-icon" aria-hidden="true"><use href="#i-close"/></svg>
+        <button type="button" class="yb-button yb-button--default yb-button--icon yb-button--lg lightbox-close" id="lightbox-close" aria-label="Sulje">
+            <svg class="yb-icon" aria-hidden="true"><use href="#i-close"/></svg>
         </button>
     </dialog>
 
     <script>
-        // Print: Bloom's printed shapes. Two inks per motif, overprinted (multiply
+        // Print: Yulebloom's printed shapes. Two inks per motif, overprinted (multiply
         // on paper, screen on black stock), the second drifted out of register,
-        // with the drum's speckle. Ported from the Bloom bundle (Print.draw) without
-        // React: same geometry and seeds, drawn to each [data-print] box's measured
-        // size. Optional data-inks="pink blue" and data-seed="7" on the box.
+        // with the drum's speckle, and optionally snow laid last. Ported from the
+        // Yulebloom bundle (Print.draw, Print.snowfall) without React: same geometry
+        // and seeds, drawn to each [data-print] box's measured size. Optional
+        // data-inks="pink blue", data-seed="7" and data-snow on the box. Bloom's
+        // ink names still work: yellow prints gold, teal prints spruce.
         const Print = (() => {
             function rng(seed) {
                 let a = (seed >>> 0) || 1;
@@ -420,15 +422,110 @@
                 return [{ d: a.join('') }, { d: b.join('') }];
             }
 
+            // A polygon with every corner rounded (always wound the same way, so
+            // overlapping tiers of one ink fill as one shape)
+            function roundPoly(pts, rad) {
+                const n = pts.length;
+                let d = '';
+                for (let i = 0; i < n; i++) {
+                    const p = pts[(i - 1 + n) % n], v = pts[i], q = pts[(i + 1) % n];
+                    const l1 = Math.hypot(p[0] - v[0], p[1] - v[1]), l2 = Math.hypot(q[0] - v[0], q[1] - v[1]);
+                    const t1 = Math.min(0.5, rad / l1), t2 = Math.min(0.5, rad / l2);
+                    const a = [v[0] + (p[0] - v[0]) * t1, v[1] + (p[1] - v[1]) * t1];
+                    const b = [v[0] + (q[0] - v[0]) * t2, v[1] + (q[1] - v[1]) * t2];
+                    d += `${i ? 'L' : 'M'}${pt(a)}Q${pt(v)} ${pt(b)}`;
+                }
+                return `${d}Z`;
+            }
+            function starPts(cx, cy, R, k) {
+                const out = [];
+                for (let i = 0; i < 10; i++) {
+                    const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * k : R;
+                    out.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+                }
+                return out;
+            }
+            // The Christmas bloom (joulutähti): pointed bracts, a smaller ring of
+            // the second ink between them and a cluster of buds; where the rings
+            // cross, pink under gold overprints into Christmas red
+            function poinsettia(w, h, r) {
+                const R = Math.min(w, h) * 0.48, cx = w / 2, cy = h / 2, n = 6 + Math.floor(r() * 2), a0 = r() * 6.283;
+                const bracts = (count, r0, r1, start, widthK) => {
+                    let out = '';
+                    for (let i = 0; i < count; i++) {
+                        const ang = start + i * 6.283 / count + (r() - 0.5) * 0.16, len = r1 * (0.88 + r() * 0.12);
+                        const wd = Math.PI * len / count * widthK, cs = Math.cos(ang), sn = Math.sin(ang);
+                        const rot = (px, py) => pt([cx + px * cs - py * sn, cy + px * sn + py * cs]);
+                        out += `M${rot(r0, 0)}`
+                            + `C${rot(r0, wd * 0.6)} ${rot(len * 0.34, wd)} ${rot(len * 0.5, wd)}`
+                            + `C${rot(len * 0.7, wd)} ${rot(len * 0.9, wd * 0.34)} ${rot(len, 0)}`
+                            + `C${rot(len * 0.9, -wd * 0.34)} ${rot(len * 0.7, -wd)} ${rot(len * 0.5, -wd)}`
+                            + `C${rot(len * 0.34, -wd)} ${rot(r0, -wd * 0.6)} ${rot(r0, 0)}Z`;
+                    }
+                    return out;
+                };
+                let buds = disc(cx, cy, R * 0.055);
+                for (let i = 0; i < 6; i++) {
+                    const a = a0 + i * 6.283 / 6;
+                    buds += disc(cx + Math.cos(a) * R * 0.11, cy + Math.sin(a) * R * 0.11, R * 0.045);
+                }
+                return [
+                    { d: bracts(n, R * 0.06, R, a0, 0.5) },
+                    { d: bracts(n, R * 0.05, R * 0.6, a0 + Math.PI / n, 0.56) + buds },
+                ];
+            }
+            // A stand of soft three-tier trees rising from the bottom edge: a taller
+            // front row in ink one, each with a star in ink two, a shorter row behind in ink two
+            function spruce(w, h, r) {
+                const H = h * 0.94, base = h + H * 0.04;
+                let slots = Math.max(3, Math.round(w / (h * 0.36)));
+                if (slots % 2 === 0) slots += 1;
+                const a = [], b = [], step = w / slots;
+                const tree = (cx, ht) => {
+                    let out = '';
+                    for (let k = 0; k < 3; k++) {
+                        const top = base - ht + k * ht * 0.25, bot = k === 2 ? base : base - ht + (k + 1) * ht * 0.33 + ht * 0.02;
+                        const hw = ht * (0.17 + 0.085 * k);
+                        out += roundPoly([[cx, top], [cx + hw, bot], [cx - hw, bot]], ht * 0.045);
+                    }
+                    return out;
+                };
+                for (let i = 0; i < slots; i++) {
+                    const cx = step * (i + 0.5) + (r() - 0.5) * step * 0.3, front = i % 2 === 0;
+                    const ht = H * (front ? 0.78 + r() * 0.22 : 0.5 + r() * 0.2);
+                    if (front) {
+                        a.push(tree(cx, ht));
+                        b.push(roundPoly(starPts(cx, base - ht - ht * 0.02, ht * 0.075, 0.46), ht * 0.012));
+                    } else {
+                        b.push(tree(cx, ht));
+                    }
+                }
+                return [{ d: a.join('') }, { d: b.join('') }];
+            }
+            // Snow: round flakes, mostly small, a few big, each lying whole inside the box
+            function snowfall(w, h, seed) {
+                const r = rng(seed + 101), p = clamp(Math.min(w, h) / 6, 20, 64);
+                const count = Math.min(420, Math.round((w * h) / (p * p) * 1.1));
+                let d = '';
+                for (let i = 0; i < count; i++) {
+                    const rad = Math.max(1.5, p * (0.045 + Math.pow(r(), 2.4) * 0.13));
+                    d += disc(rad + r() * Math.max(0, w - 2 * rad), rad + r() * Math.max(0, h - 2 * rad), rad);
+                }
+                return d;
+            }
+
             const MOTIFS = {
-                blob: { fn: blob, inks: ['pink', 'yellow'] },
+                blob: { fn: blob, inks: ['pink', 'gold'] },
                 arch: { fn: arch, inks: ['blue', 'pink'] },
                 halftone: { fn: halftone, inks: ['pink', 'blue'] },
-                burst: { fn: burst, inks: ['pink', 'yellow'] },
-                wave: { fn: wave, inks: ['teal', 'yellow'] },
+                burst: { fn: burst, inks: ['pink', 'gold'] },
+                wave: { fn: wave, inks: ['spruce', 'gold'] },
                 dots: { fn: dots, inks: ['blue', 'pink'] },
+                poinsettia: { fn: poinsettia, inks: ['pink', 'gold'] },
+                spruce: { fn: spruce, inks: ['spruce', 'gold'] },
             };
-            const INKS = ['pink', 'yellow', 'teal', 'blue'];
+            const INKS = ['pink', 'gold', 'spruce', 'blue'];
+            const ALIAS = { yellow: 'gold', teal: 'spruce' };
 
             // The drum speckle: noise knocks small holes out of the ink
             const grainFilter = (id) =>
@@ -444,19 +541,22 @@
                 el.dataset.drawn = `${w}x${h}`;
                 if (w < 3 || h < 3) { el.innerHTML = ''; return; }
                 const motif = MOTIFS[el.dataset.print] || MOTIFS.blob;
-                const inks = (el.dataset.inks || '').split(/\s+/);
-                const layers = motif.fn(w, h, rng(el.dataset.seed ? Number(el.dataset.seed) : 7));
-                if (!el.dataset.grain) el.dataset.grain = `bloom-grain-${++count}`;
+                const inks = (el.dataset.inks || '').split(/\s+/).map((ink) => ALIAS[ink] || ink);
+                const seed = el.dataset.seed ? Number(el.dataset.seed) : 7;
+                const layers = motif.fn(w, h, rng(seed));
+                if (!el.dataset.grain) el.dataset.grain = `yb-grain-${++count}`;
                 const gid = el.dataset.grain;
-                el.innerHTML = `<svg class="bloom-print__svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" focusable="false">`
+                el.innerHTML = `<svg class="yb-print__svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" focusable="false">`
                     + `<defs>${grainFilter(gid)}</defs>`
                     + layers.map((layer, i) => {
                         const ink = INKS.includes(inks[i]) ? inks[i] : motif.inks[i];
                         const path = layer.stroke
                             ? `<path d="${layer.d}" fill="none" stroke="currentColor" stroke-width="${layer.stroke}"/>`
                             : `<path d="${layer.d}" fill="currentColor"/>`;
-                        return `<g class="bloom-print__ink bloom-print__ink--${ink}" filter="url(#${gid})">${path}</g>`;
+                        return `<g class="yb-print__ink yb-print__ink--${ink}" filter="url(#${gid})">${path}</g>`;
                     }).join('')
+                    // Snow is laid last, flat and without the drum's speckle
+                    + ('snow' in el.dataset ? `<path class="yb-print__snow" d="${snowfall(w, h, seed)}" fill="currentColor"/>` : '')
                     + '</svg>';
             }
 
@@ -743,9 +843,9 @@
         // A one-line message on its own small sheet (loading, empty, failed)
         function feedMessage(text) {
             const sheet = document.createElement('div');
-            sheet.className = 'bloom-sheet bloom-sheet--compact bloom-ground--sheet';
+            sheet.className = 'yb-sheet yb-sheet--compact yb-ground--sheet';
             const message = document.createElement('p');
-            message.className = 'bloom-sheet__body tweet-empty';
+            message.className = 'yb-sheet__body tweet-empty';
             message.textContent = text;
             sheet.appendChild(message);
             return sheet;
@@ -762,14 +862,14 @@
 
             posts.slice(0, MAX_UPDATES).forEach((post) => {
                 const sheet = document.createElement('article');
-                sheet.className = 'bloom-sheet bloom-sheet--compact bloom-ground--sheet tweet-card';
+                sheet.className = 'yb-sheet yb-sheet--compact yb-ground--sheet tweet-card';
                 const card = document.createElement('div');
-                card.className = 'bloom-sheet__body';
+                card.className = 'yb-sheet__body';
                 sheet.appendChild(card);
 
                 // A card is headed by its date (no author line: it's the owner's own page)
                 const date = document.createElement('p');
-                date.className = 'bloom-label tweet-date';
+                date.className = 'yb-label tweet-date';
                 date.textContent = post.date;
 
                 card.appendChild(date);
@@ -777,7 +877,7 @@
                 if (post.text) {
                     const isQuote = post.text.startsWith('>');
                     const text = document.createElement(isQuote ? 'blockquote' : 'p');
-                    text.className = isQuote ? 'bloom-body tweet-quote' : 'bloom-body tweet-text';
+                    text.className = isQuote ? 'yb-body tweet-quote' : 'yb-body tweet-text';
                     linkifyInto(text, isQuote ? post.text.slice(1).trim() : post.text);
                     card.appendChild(text);
                 }
