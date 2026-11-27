@@ -13,13 +13,12 @@ them in plain CSS on Bloom's token values (`--bloom-*` on `:root`, copied from i
 and keeps the bundle's class names (`bloom-poster`, `bloom-sheet`, `bloom-button`, `bloom-figure`,
 `bloom-choice`, `bloom-field`, `bloom-print`, type classes like `bloom-title`/`bloom-label`).
 `index.html` carries a vanilla-JS port of its Print drawer (`Print`, fills every `[data-print]` box:
-`blob`, `arch`, `halftone`, `burst`, `wave`, `dots`; optional `data-inks="pink blue"`, `data-seed`)
-and of Headline's shrink-to-fit.
+`blob`, `arch`, `halftone`, `burst`, `wave`, `dots`; optional `data-inks="pink blue"`, `data-seed`).
 - **Themes:** Light (ink on warm paper) by default; Dark (black stock, inks screen instead of
   multiply via `--bloom-blend`) under `@media (prefers-color-scheme: dark)` — follows the visitor's
   system, no toggle. Both `theme-color` metas match `--bloom-paper`.
 Rules that matter when adding things:
-- Layout is a poster: one `.bloom-poster` hero (headline, clock, link buttons; a Print bleeding off
+- Layout is a poster: one `.bloom-poster` hero (clock, link buttons; a Print bleeding off
   the edge), then columns (`.col`) of `.bloom-sheet`s on paper — no borders, no rules, no cards in
   cards; a change of stock (`bloom-ground--sheet|pink|yellow|teal|blue`) is the boundary.
   `.bloom-sheet--art` + a `[data-print]` is pure decoration (never text on a Print); `.col-art`
@@ -33,8 +32,11 @@ Rules that matter when adding things:
   lighter red per theme so the small text holds 4.5:1).
 - The Spotify embeds no longer pass `theme=0` (the black player), so each takes its cover art's
   colour, like a printed picture on its own sheet.
-- Labels are `.bloom-label` (Figtree 15px bold). Big type is Fraunces (`bloom-headline-md`,
-  `bloom-display`, `bloom-title`, `bloom-heading`) with its SOFT/WONK axes.
+- **No visible page title** (owner's choice, 2026-11-27): the poster opens with the clock. The
+  `<h1>miikkis.fi</h1>` stays in the poster as `.visually-hidden`, so screen readers still get a
+  page heading. Bloom's Headline component (`bloom-headline-*`) is unused.
+- Labels are `.bloom-label` (Figtree 15px bold). Big type is Fraunces (`bloom-display`,
+  `bloom-title`, `bloom-heading`) with its SOFT/WONK axes.
 - Fonts: `fonts/Fraunces-Variable.woff2` and `fonts/Figtree-Variable.woff2` (self-hosted, OFL;
   licence texts next to them), both copied from the Bloom artifact.
 
@@ -109,7 +111,7 @@ is unofficial/undocumented — if a card image ever breaks, just re-copy the lin
 **Location currently disabled** (2026-10-28): the `.hero-location` figure carries `hidden`, which hides
 it and skips the CSV fetch. Remove `hidden` to bring it back — nothing else needs changing.
 
-The poster (`.bloom-poster`, under the "Miikkis.fi" headline) shows two live readouts (`.bloom-figure`s
+The poster (`.bloom-poster`, top of the page) shows two live readouts (`.bloom-figure`s
 in `.hero-readouts`) above the link buttons:
 - **Clock** (`#clock-time` + `#clock-date`): ticks every second via `Intl.DateTimeFormat` with
   `timeZone: 'Europe/Helsinki'` — always Helsinki time regardless of visitor's

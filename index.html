@@ -59,12 +59,12 @@
     </svg>
 
     <main class="page">
-        <!-- Poster: the headline, the clock (and location), the links; a Print bleeds off the right edge -->
+        <!-- Poster: the clock (and location), the links; a Print bleeds off the right edge -->
         <header class="bloom-poster bloom-ground--yellow" lang="fi">
+            <!-- No visible title; screen readers still get the page's heading -->
+            <h1 class="visually-hidden" lang="en">miikkis.fi</h1>
             <div class="bloom-poster__inner">
                 <div class="bloom-poster__body">
-                    <h1 class="bloom-headline bloom-headline-md bloom-headline--pink" lang="en">Miikkis.fi</h1>
-
                     <div class="hero-readouts">
                         <div class="bloom-figure hero-clock">
                             <p class="bloom-figure__label bloom-label">Helsinki</p>
@@ -449,28 +449,6 @@
         })();
         Print(document);
 
-        // Headline: when its one word is wider than the box (a phone), it shrinks
-        // to fit, to half its size at most, as Bloom's Headline does
-        document.querySelectorAll('.bloom-headline').forEach((el) => {
-            function fit() {
-                el.style.fontSize = '';
-                const base = parseFloat(getComputedStyle(el).fontSize);
-                let k = 1;
-                while (el.scrollWidth > el.clientWidth + 1 && k > 0.5) {
-                    k = Math.max(0.5, k * Math.max(0.6, el.clientWidth / el.scrollWidth) - 0.01);
-                    el.style.fontSize = `${base * k}px`;
-                }
-            }
-            fit();
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-            if (typeof ResizeObserver !== 'undefined') {
-                let last = el.clientWidth;
-                new ResizeObserver(() => {
-                    if (el.clientWidth !== last) { last = el.clientWidth; fit(); }
-                }).observe(el);
-            }
-        });
-
         // Live Helsinki clock in the hero: time as the readout, date as its caption
         const clockTimeEl = document.getElementById('clock-time');
         const clockDateEl = document.getElementById('clock-date');
@@ -729,7 +707,7 @@
                 card.className = 'bloom-sheet__body';
                 sheet.appendChild(card);
 
-                // The poster already names the author, so a card is headed by its date
+                // A card is headed by its date (no author line: it's the owner's own page)
                 const date = document.createElement('p');
                 date.className = 'bloom-label tweet-date';
                 date.textContent = post.date;
