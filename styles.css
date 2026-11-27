@@ -54,9 +54,8 @@
   --bloom-focus: var(--bloom-blue);
   --bloom-blend: multiply;
 
-  /* Not Bloom: YouTube red, Katson section only. The logo is the brand red;
-     the category labels use a shade that holds 4.5:1 on every Bloom ground. */
-  --youtube-red: #ff0000;
+  /* Not Bloom: YouTube red for the Videot category labels only, in a shade
+     that holds 4.5:1 on every Bloom ground. */
   --youtube-red-text: #c4000b;
 
   /* Type */
@@ -932,13 +931,6 @@ html.lightbox-open {
   border: 0;
 }
 
-.youtube-logo {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  color: var(--youtube-red);
-}
-
 .channel-sheet .bloom-sheet__body {
   gap: var(--bloom-space-1);
   padding: var(--bloom-space-6);
@@ -1495,11 +1487,6 @@ html.lightbox-open {
   .bloom-title {
     font-size: 30px;
     line-height: 36px;
-  }
-
-  .youtube-logo {
-    width: 30px;
-    height: 30px;
   }
 
   .price-extremes {

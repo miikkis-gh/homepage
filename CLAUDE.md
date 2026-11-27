@@ -27,9 +27,9 @@ Rules that matter when adding things:
   `--bloom-ink`; `--bloom-blue` is the only ink used as text (links). Pink in a control means "on"
   and gets an ink rim. Depth is a slipped blue plate (`--bloom-slip`), never a shadow.
   One printed (pink) button per view — it's the Spotify link.
-  **Owner-approved exception:** the Katson section uses YouTube red (not a Bloom token): the heading
-  logo in brand `--youtube-red`, the `.channel-group` labels in `--youtube-red-text` (a darker /
-  lighter red per theme so the small text holds 4.5:1).
+  **Owner-approved exception:** the Videot section's `.channel-group` labels use YouTube red (not a
+  Bloom token), as `--youtube-red-text` (a darker / lighter red per theme so the small text holds
+  4.5:1). Its heading has no logo (removed 2026-11-27 at the owner's request).
 - The Spotify embeds no longer pass `theme=0` (the black player), so each takes its cover art's
   colour, like a printed picture on its own sheet.
 - **No visible page title** (owner's choice, 2026-11-27): the poster opens with the clock. The
@@ -212,12 +212,11 @@ Tomorrow's prices appear once published (usually early afternoon), so the chart 
   `baseline.json` — which would then have to be added to the deploy allowlist.
 
 ## Icons
-Service logos (Spotify/Suno links, plus the YouTube heading logo in `index.html`) are sourced from
+Service logos (Spotify/Suno links in `index.html`) are sourced from
 the Simple Icons project (`cdn.jsdelivr.net/npm/simple-icons/icons/<name>.svg`) for
 accurate paths — don't hand-draw new ones if adding more services. The W Social link's "W" is hand-drawn (Simple Icons has
 no W Social logo) after the shape of wsocial.eu's own icon. They're drawn in `currentColor`
-(ink on the buttons), not their brand colours — except the YouTube heading logo, which is red
-(see Bloom above). UI icons (arrows, check, chevron, close, info, flower) are Bloom's own glyphs,
+(ink on the buttons), not their brand colours. UI icons (arrows, check, chevron, close, info, flower) are Bloom's own glyphs,
 as `<symbol>`s (`#i-…`) at the top of `<body>`.
 
 ## Disabled hero links
@@ -233,11 +232,11 @@ Nothing from it lives in this repo. Its icon is the handbook's own logo
 (MkDocs Material's default `material/library`), so the two match.
 
 ## YouTube channels
-Below Playlists, headed "Katson" ("Watching"): a hardcoded list of links on one blue-tint sheet
+Below Playlists, headed "Videot" ("Videos"; was "Katson" with a YouTube logo until 2026-11-27):
+a hardcoded list of links on one blue-tint sheet
 (`.channel-sheet`). To add one, copy an `<li><a class="channel-link">` in `index.html`
 and change the `@handle` URL and name, in the `.channel-list` under the right `.channel-group`
-category label (Uutiset ja politiikka / Tutkiva journalismi / Tiede ja koulutus). The YouTube logo
-is from Simple Icons.
+category label (Uutiset ja politiikka / Tutkiva journalismi / Tiede ja koulutus).
 
 ## Deploy allowlist
 `.github/workflows/deploy.yml` copies an explicit file list into `_site/` and
